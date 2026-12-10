@@ -1,6 +1,6 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import React, {
@@ -8,9 +8,9 @@ import React, {
   ElementType,
   useCallback,
   useEffect,
+  useId,
   useMemo,
-  useRef,
-  useState
+  useRef
 } from 'react'
 import useDebouncePromise, { DebouncedFunction } from './useDebouncePromise'
 import useFormState, {
@@ -21,7 +21,7 @@ import useFormState, {
   ModifiedState,
   Values
 } from './useFormState'
-import { getFieldId, getFieldValue, hasDefinedValues, randomKey } from './utils'
+import { getFieldId, getFieldValue, hasDefinedValues } from './utils'
 import useFormKeys, { UseFormKeysHook } from './useFormKeys'
 import useFormWatch, { UseFormWatchHook } from './useFormWatch'
 import useFormErrors, { UseFormErrorsHook } from './useFormErrors'
@@ -459,7 +459,7 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
   }, [validateFieldFunc, validateOnChange, validateOnTouch])
 
   // Generate a unique ID for the form.
-  const [formKey] = useState(() => randomKey(10))
+  const formKey = useId()
 
   const formState = useFormState<V, E, R>({
     debug,
