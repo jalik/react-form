@@ -1,5 +1,12 @@
 # Changelog
 
+## v7.0.1 (2026-12-10)
+
+- fix: make generated form ID stable (SSR friendly)
+- fix: prevent duplicate native form submissions and wait for asynchronous validation before submitting
+- fix: fix form `modified` state when changing a field value from `undefined` to `null`
+- fix: correctly reindex touched and modified fields when removing list items, including nested fields and multiple indices
+
 ## v7.0.0 (2026-08-20)
 
 ### Breaking changes
