@@ -1,6 +1,6 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { describe, expect, it } from 'vitest'
@@ -96,6 +96,63 @@ function tests (mode: FormMode) {
     act(() => hook.result.current.setValues({ a: 2 }))
     expect(hook.result.current.isModified('a')).toBe(true)
     expect(hook.result.current.isModified()).toBe(true)
+  })
+
+  it('should treat null and undefined as different values', () => {
+    const hook = renderHook(() => useForm({
+      mode,
+      initialValues: { a: undefined }
+    }))
+    expect(hook.result.current.isModified('a')).toBe(false)
+    act(() => hook.result.current.setValue('a', null))
+    expect(hook.result.current.isModified('a')).toBe(true)
+    expect(hook.result.current.isModified()).toBe(true)
+    act(() => hook.result.current.setValue('a', undefined))
+    expect(hook.result.current.isModified('a')).toBe(false)
+    expect(hook.result.current.isModified()).toBe(false)
+  })
+
+  it('should treat undefined and null as different values', () => {
+    const hook = renderHook(() => useForm({
+      mode,
+      initialValues: { a: null }
+    }))
+    act(() => hook.result.current.setValues({ a: undefined }))
+    expect(hook.result.current.isModified('a')).toBe(true)
+    act(() => hook.result.current.setValues({ a: null }))
+    expect(hook.result.current.isModified('a')).toBe(false)
+  })
+
+  it('should keep a field modified after repeated full replacements', () => {
+    const hook = renderHook(() => useForm({
+      mode,
+      initialValues: { a: undefined }
+    }))
+    act(() => hook.result.current.setValues({ a: null }))
+    expect(hook.result.current.isModified('a')).toBe(true)
+    act(() => hook.result.current.setValues({ a: null }))
+    expect(hook.result.current.isModified('a')).toBe(true)
+  })
+
+  it('should detect nullified values as modified', () => {
+    const hook = renderHook(() => useForm({
+      mode,
+      initialValues: { a: undefined },
+      nullify: true
+    }))
+    act(() => hook.result.current.setValues({ a: '' }))
+    expect(hook.result.current.getValue('a')).toBe(null)
+    expect(hook.result.current.isModified('a')).toBe(true)
+  })
+
+  it('should not mark an unchanged null value as modified', () => {
+    const hook = renderHook(() => useForm({
+      mode,
+      initialValues: { a: null }
+    }))
+    act(() => hook.result.current.setValues({ a: null }))
+    expect(hook.result.current.isModified('a')).toBe(false)
+    expect(hook.result.current.isModified()).toBe(false)
   })
 
   it('should not set field as touched when value changes', () => {

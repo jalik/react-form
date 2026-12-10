@@ -1,6 +1,6 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import {
@@ -274,6 +274,7 @@ function useFormValues<V extends Values, E, R> (options: UseFormValuesOptions<V,
     for (let i = 0; i < paths.length; i++) {
       const path = paths[i]
       let value = mutation[path]
+      const previousValue = resolve(path, previousValues)
 
       // Replace empty string with null.
       if (value === '' && nullify) {
@@ -295,11 +296,11 @@ function useFormValues<V extends Values, E, R> (options: UseFormValuesOptions<V,
             !initialize &&
             // Set true if new and initial values are different.
             // fixme use fast-deep-equal to compare value and previous value (for array and object)
-            (value !== initialValue) &&
-            (value != null || initialValue != null)
+            value !== initialValue
 
           // No change detected.
-          if (nextModified[path] === modifiedRef.current[path]) {
+          if (nextModified[path] === modifiedRef.current[path] &&
+            (partial || !nextModified[path] || value !== previousValue)) {
             delete nextModified[path]
           }
         }
