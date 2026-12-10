@@ -1,6 +1,6 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { deepExtend } from '@jalik/deep-extend'
@@ -678,13 +678,20 @@ export function updatePathIndices<T extends Record<string, unknown>> (
     const key = keys[i]
 
     if (key.startsWith(`${path}[`)) {
-      const [prefix, pathIndex, suffix] = getIndexedPathParts(key)
+      const indexEnd = key.indexOf(']', path.length + 1)
+      const indexValue = key.substring(path.length + 1, indexEnd)
+      const pathIndex = Number.parseInt(indexValue, 10)
+
+      if (indexEnd === -1 || !/^\d+$/.test(indexValue)) {
+        result[key] = record[key]
+        continue
+      }
 
       if (pathIndex < index) {
         result[key] = record[key]
       } else if (pathIndex > index || change > 0) {
         const newIndex = pathIndex + change
-        const newKey = `${prefix}${newIndex}${suffix}`
+        const newKey = `${path}[${newIndex}]${key.substring(indexEnd + 1)}`
         result[newKey] = record[key]
       }
     } else {

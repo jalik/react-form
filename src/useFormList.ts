@@ -1,6 +1,6 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { UseFormErrorsHook } from './useFormErrors'
@@ -199,7 +199,7 @@ function useFormList<V extends Values, E, R> (options: UseFormListOptions<V, E, 
 
   const removeListItem = useCallback<UseFormListHook<V>['removeListItem']>((path, ...indices) => {
     if (indices.length > 0) {
-      const sortedIndices = [...indices].sort().reverse()
+      const sortedIndices = [...indices].sort((a, b) => a - b).reverse()
 
       let errors = { ...getErrors() }
       let modified = { ...getModifiedFields() }
@@ -215,8 +215,8 @@ function useFormList<V extends Values, E, R> (options: UseFormListOptions<V, E, 
       // mark array as modified
       modified[path] = true
 
-      setModifiedFields(modified)
-      setTouchedFields(touched)
+      setModifiedFields(modified, { forceUpdate: true })
+      setTouchedFields(touched, { forceUpdate: true })
       setErrors(errors)
 
       const list = [...(getValue(path) ?? [])]
