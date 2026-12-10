@@ -626,7 +626,7 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
     if (!errors || !hasDefinedValues(errors)) {
       return submit()
     }
-    return Promise.resolve(undefined)
+    return undefined
   }, [state.validated, submit, validate, validateFieldFunc, validateFunc, validateOnSubmit])
 
   const debouncedValidateAndSubmit =
@@ -705,15 +705,30 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
   /**
    * Handles form submit.
    */
-  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = useCallback((event): void => {
-    if (submitRef.current != null) {
-      if (preventDefaultOnSubmit) {
-        event.preventDefault()
+  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = useCallback((event) => {
+    const form = event.currentTarget
+    const hasSubmitHandler = submitRef.current != null
+    const shouldValidate = !state.validated && validateOnSubmit && (validateFunc != null || validateFieldFunc != null)
+
+    if (preventDefaultOnSubmit || hasSubmitHandler || shouldValidate) {
+      event.preventDefault()
+      if (preventDefaultOnSubmit || hasSubmitHandler) {
         event.stopPropagation()
       }
-      debouncedValidateAndSubmit()
     }
-  }, [debouncedValidateAndSubmit, preventDefaultOnSubmit, submitRef])
+
+    if (hasSubmitHandler) {
+      // Validate form and call the submit function if no errors.
+      debouncedValidateAndSubmit()
+    } else if (shouldValidate) {
+      // Validate form and submit normally if no errors.
+      validate().then((errors) => {
+        if ((!errors || !hasDefinedValues(errors)) && !preventDefaultOnSubmit) {
+          form.ownerDocument.defaultView?.HTMLFormElement.prototype.submit.call(form)
+        }
+      })
+    }
+  }, [debouncedValidateAndSubmit, preventDefaultOnSubmit, state.validated, submitRef, validate, validateFieldFunc, validateFunc, validateOnSubmit])
 
   /**
    * Returns button props.
