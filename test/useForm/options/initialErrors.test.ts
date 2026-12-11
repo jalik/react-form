@@ -1,25 +1,28 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import useForm from '../../../src/useForm'
-import { describe, expect, it } from 'vitest'
 import { renderHook } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+
+import useForm from '../../../src/useForm'
 import { FormMode } from '../../../src/useFormState'
 
-function test (mode: FormMode) {
+function test(mode: FormMode) {
   describe('with values', () => {
     const initialErrors = {
       a: 'invalid',
-      b: 'invalid'
+      b: 'invalid',
     }
 
     it('should set initial errors', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialErrors
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialErrors,
+        }),
+      )
       expect(hook.result.current.errors).toStrictEqual(initialErrors)
     })
 
@@ -30,9 +33,9 @@ function test (mode: FormMode) {
           initialErrors: {
             ...initialErrors,
             c: undefined,
-            d: null
-          }
-        })
+            d: null,
+          },
+        }),
       )
       expect(hook.result.current.errors).toStrictEqual(initialErrors)
     })
@@ -40,9 +43,11 @@ function test (mode: FormMode) {
 
   describe('without values', () => {
     it('should set errors to empty object', () => {
-      const hook = renderHook(() => useForm({
-        mode
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+        }),
+      )
       expect(hook.result.current.errors).toStrictEqual({})
     })
   })

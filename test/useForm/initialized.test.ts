@@ -1,28 +1,33 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function test (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function test(mode: FormMode) {
   it('should return true if initial values are defined', () => {
     const initialValues = { a: 1 }
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues,
+      }),
+    )
     expect(hook.result.current.initialized).toBe(true)
     expect(hook.result.current.getInitialValues()).toBeDefined()
   })
 
   it('should return false if initial values are undefined', () => {
-    const hook = renderHook(() => useForm({
-      mode
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+      }),
+    )
     expect(hook.result.current.initialized).toBe(false)
     expect(hook.result.current.getInitialValues()).toBe(undefined)
   })

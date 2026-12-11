@@ -1,24 +1,27 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function tests(mode: FormMode) {
   describe('without arguments', () => {
     const initialValues = {
       a: 100,
-      b: 200
+      b: 200,
     }
 
     it('should set initial values', () => {
-      const hook = renderHook(() => useForm({
-        mode
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+        }),
+      )
       expect(hook.result.current.getInitialValues()).toBe(undefined)
       expect(hook.result.current.getValues()).toStrictEqual({})
       expect(hook.result.current.initialized).toBe(false)
@@ -29,13 +32,15 @@ function tests (mode: FormMode) {
     })
 
     it('should replace modified values', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues,
+        }),
+      )
       const values = {
         a: 3,
-        b: 4
+        b: 4,
       }
       expect(hook.result.current.getInitialValues()).toStrictEqual(initialValues)
       expect(hook.result.current.getValues()).toStrictEqual(initialValues)
@@ -46,17 +51,19 @@ function tests (mode: FormMode) {
     })
 
     it('should clear all errors', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialErrors: {
-          a: 'invalid',
-          b: 'invalid'
-        },
-        initialValues: {
-          a: 1,
-          b: 2
-        }
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialErrors: {
+            a: 'invalid',
+            b: 'invalid',
+          },
+          initialValues: {
+            a: 1,
+            b: 2,
+          },
+        }),
+      )
       expect(hook.result.current.getError('a')).toBeTruthy()
       expect(hook.result.current.getError('b')).toBeTruthy()
       act(() => hook.result.current.initialize(initialValues))
@@ -64,13 +71,15 @@ function tests (mode: FormMode) {
     })
 
     it('should clear all modified states', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialModified: {
-          a: true,
-          b: true
-        }
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialModified: {
+            a: true,
+            b: true,
+          },
+        }),
+      )
       expect(hook.result.current.isModified('a')).toBe(true)
       expect(hook.result.current.isModified('b')).toBe(true)
       act(() => hook.result.current.initialize(initialValues))
@@ -78,13 +87,15 @@ function tests (mode: FormMode) {
     })
 
     it('should clear all touched states', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialTouched: {
-          a: true,
-          b: true
-        }
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialTouched: {
+            a: true,
+            b: true,
+          },
+        }),
+      )
       expect(hook.result.current.isTouched('a')).toBe(true)
       expect(hook.result.current.isTouched('b')).toBe(true)
       act(() => hook.result.current.initialize(initialValues))

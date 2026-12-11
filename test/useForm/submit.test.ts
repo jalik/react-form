@@ -1,32 +1,35 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import useForm from '../../src/useForm'
-import { describe, expect, it, vi } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import { FormMode } from '../../src'
+import { describe, expect, it, vi } from 'vitest'
 
-async function onSubmit (values: Record<string, unknown>) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+async function onSubmit(values: Record<string, unknown>) {
   return {
     success: true,
-    values
+    values,
   }
 }
 
-function tests (mode: FormMode) {
+function tests(mode: FormMode) {
   const initialValues = {
     a: 1,
-    b: 2
+    b: 2,
   }
   it('should call onSubmit function', async () => {
     const callback = vi.fn(onSubmit)
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues,
-      onSubmit: callback
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues,
+        onSubmit: callback,
+      }),
+    )
     await act(() => hook.result.current.submit())
     expect(callback).toHaveBeenCalledTimes(1)
   })
@@ -37,11 +40,13 @@ function tests (mode: FormMode) {
       v = values
       return onSubmit(values)
     })
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues,
-      onSubmit: callback
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues,
+        onSubmit: callback,
+      }),
+    )
     await act(() => hook.result.current.submit())
     expect(v).toStrictEqual(initialValues)
   })

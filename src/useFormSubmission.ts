@@ -1,14 +1,15 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { RefObject, useCallback, useEffect, useRef } from 'react'
-import { UseFormStateHook, Values } from './useFormState'
-import { build, clone } from './utils'
-import { UseFormValuesHook } from './useFormValues'
+
 import { UseFormErrorsHook } from './useFormErrors'
+import { UseFormStateHook, Values } from './useFormState'
 import { UseFormStatusHook } from './useFormStatus'
+import { UseFormValuesHook } from './useFormValues'
+import { build, clone } from './utils'
 
 export type AfterSubmitOption = 'clear' | 'initialize' | 'reset' | null
 
@@ -16,11 +17,11 @@ export type UseFormSubmissionOptions<V extends Values, E, R> = {
   /**
    * Tells what to do with form values after submit.
    */
-  afterSubmit?: AfterSubmitOption;
+  afterSubmit?: AfterSubmitOption
   /**
    * The form errors hook.
    */
-  formErrors: UseFormErrorsHook<V, E>;
+  formErrors: UseFormErrorsHook<V, E>
   /**
    * The form state hook.
    */
@@ -28,49 +29,51 @@ export type UseFormSubmissionOptions<V extends Values, E, R> = {
   /**
    * The form status hook.
    */
-  formStatus: UseFormStatusHook<V>;
+  formStatus: UseFormStatusHook<V>
   /**
    * The form values hook.
    */
-  formValues: UseFormValuesHook<V>;
+  formValues: UseFormValuesHook<V>
   /**
    * Replaces empty string by null on change and on submit.
    */
-  nullify?: boolean;
+  nullify?: boolean
   /**
    * Called when form submission has failed.
    * @param error
    */
-  onError? (error: Error): void;
+  onError?(error: Error): void
   /**
    * Called when form has been successfully submitted.
    * @param result
    * @param values
    */
-  onSuccess? (result: R, values: V): void;
+  onSuccess?(result: R, values: V): void
   /**
    * Handle values to submit.
    * @param values
    */
-  submit? (values: V): Promise<R>;
+  submit?(values: V): Promise<R>
   /**
    * Enables trimming on submit.
    */
-  trimOnSubmit?: boolean;
+  trimOnSubmit?: boolean
 }
 
 export type UseFormSubmissionHook<V extends Values, E, R> = {
   /**
    * Submits form values.
    */
-  submit: () => Promise<R | undefined>;
+  submit: () => Promise<R | undefined>
   /**
    * The ref of the submit function.
    */
   submitRef: RefObject<UseFormSubmissionOptions<V, E, R>['submit']>
 }
 
-function useFormSubmission<V extends Values, E, R> (options: UseFormSubmissionOptions<V, E, R>): UseFormSubmissionHook<V, E, R> {
+function useFormSubmission<V extends Values, E, R>(
+  options: UseFormSubmissionOptions<V, E, R>,
+): UseFormSubmissionHook<V, E, R> {
   const {
     afterSubmit,
     formErrors,
@@ -81,27 +84,17 @@ function useFormSubmission<V extends Values, E, R> (options: UseFormSubmissionOp
     onError,
     onSuccess,
     submit: submitFunc,
-    trimOnSubmit
+    trimOnSubmit,
   } = options
 
-  const {
-    setState
-  } = formState
+  const { setState } = formState
   const { clearErrors } = formErrors
 
   const submitRef = useRef(submitFunc)
 
-  const {
-    clearModifiedFields,
-    clearTouchedFields
-  } = formStatus
+  const { clearModifiedFields, clearTouchedFields } = formStatus
 
-  const {
-    clearValues,
-    getValues,
-    resetValues,
-    setInitialValues
-  } = formValues
+  const { clearValues, getValues, resetValues, setInitialValues } = formValues
 
   const submit = useCallback<UseFormSubmissionHook<V, E, R>['submit']>(() => {
     if (submitRef.current == null) {
@@ -137,7 +130,7 @@ function useFormSubmission<V extends Values, E, R> (options: UseFormSubmissionOp
       submitError: undefined,
       submitResult: undefined,
       submitted: false,
-      submitting: true
+      submitting: true,
     }))
 
     return Promise.resolve(submitRef.current(values))
@@ -148,7 +141,7 @@ function useFormSubmission<V extends Values, E, R> (options: UseFormSubmissionOp
           submitError: undefined,
           submitResult: result,
           submitted: true,
-          submitting: false
+          submitting: false,
         }))
 
         clearErrors(undefined, { forceUpdate: false })
@@ -176,11 +169,25 @@ function useFormSubmission<V extends Values, E, R> (options: UseFormSubmissionOp
           ...s,
           submitError: error,
           submitted: false,
-          submitting: false
+          submitting: false,
         }))
         return undefined
       })
-  }, [afterSubmit, clearErrors, clearModifiedFields, clearTouchedFields, clearValues, getValues, nullify, onError, onSuccess, resetValues, setInitialValues, setState, trimOnSubmit])
+  }, [
+    afterSubmit,
+    clearErrors,
+    clearModifiedFields,
+    clearTouchedFields,
+    clearValues,
+    getValues,
+    nullify,
+    onError,
+    onSuccess,
+    resetValues,
+    setInitialValues,
+    setState,
+    trimOnSubmit,
+  ])
 
   useEffect(() => {
     submitRef.current = submitFunc
@@ -188,7 +195,7 @@ function useFormSubmission<V extends Values, E, R> (options: UseFormSubmissionOp
 
   return {
     submit,
-    submitRef
+    submitRef,
   }
 }
 

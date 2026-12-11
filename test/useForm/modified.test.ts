@@ -1,27 +1,32 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function test (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function test(mode: FormMode) {
   it('should return true if the form was modified', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialModified: { a: true }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialModified: { a: true },
+      }),
+    )
     expect(hook.result.current.modified).toBe(true)
   })
 
   it('should return false if the form was not modified', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialModified: { a: false }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialModified: { a: false },
+      }),
+    )
     expect(hook.result.current.modified).toBe(false)
   })
 }

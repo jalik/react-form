@@ -1,20 +1,23 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { act, renderHook } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+
 import useForm from '../src/useForm'
 
 describe('useForm()', () => {
   describe('with options', () => {
     describe('with disabled = true', () => {
       it('should set state.disabled = true', () => {
-        const { result } = renderHook(() => useForm({
-          disabled: true,
-          initialValues: { username: undefined }
-        }))
+        const { result } = renderHook(() =>
+          useForm({
+            disabled: true,
+            initialValues: { username: undefined },
+          }),
+        )
 
         expect(result.current.disabled).toBe(true)
       })
@@ -24,12 +27,14 @@ describe('useForm()', () => {
       it('should return initialized form', () => {
         const initialValues = {
           username: undefined,
-          password: undefined
+          password: undefined,
         }
 
-        const { result } = renderHook(() => useForm({
-          initialValues
-        }))
+        const { result } = renderHook(() =>
+          useForm({
+            initialValues,
+          }),
+        )
 
         expect(result.current.initialValues).toBe(initialValues)
         expect(result.current.initialized).toBe(true)
@@ -41,7 +46,7 @@ describe('useForm()', () => {
         const { result } = renderHook(() => {
           return useForm({
             initialValues: { username: 'xxx' },
-            nullify: true
+            nullify: true,
           })
         })
 
@@ -64,11 +69,13 @@ describe('useForm()', () => {
     describe('with onSubmitted = function', () => {
       it('should call onSubmitted() after submit', async () => {
         const onSuccess = vi.fn()
-        const { result } = renderHook(() => useForm({
-          initialValues: { username: undefined },
-          onSubmit: (values) => Promise.resolve(values),
-          onSuccess
-        }))
+        const { result } = renderHook(() =>
+          useForm({
+            initialValues: { username: undefined },
+            onSubmit: (values) => Promise.resolve(values),
+            onSuccess,
+          }),
+        )
 
         await act(async () => {
           await result.current.submit()
@@ -88,7 +95,7 @@ describe('useForm()', () => {
                 result[name] = 'transformed'
               })
               return result
-            }
+            },
           })
         })
 
@@ -106,7 +113,7 @@ describe('useForm()', () => {
           return useForm({
             initialValues: { username: '  test  ' },
             trimOnSubmit: true,
-            onSubmit: (values) => Promise.resolve(values)
+            onSubmit: (values) => Promise.resolve(values),
           })
         })
 
@@ -126,7 +133,7 @@ describe('useForm()', () => {
             initialValues: { username: '  ' },
             nullify: true,
             trimOnSubmit: true,
-            onSubmit: (values) => Promise.resolve(values)
+            onSubmit: (values) => Promise.resolve(values),
           })
         })
 
@@ -148,7 +155,7 @@ describe('useForm()', () => {
             initialValues,
             onSubmit: (values) => Promise.resolve(values),
             validate,
-            validateOnSubmit: false
+            validateOnSubmit: false,
           })
         })
 
@@ -169,7 +176,7 @@ describe('useForm()', () => {
     it('should clear form state', () => {
       const { result } = renderHook(() => {
         return useForm({
-          initialValues: { username: 'jalik' }
+          initialValues: { username: 'jalik' },
         })
       })
 
@@ -191,7 +198,7 @@ describe('useForm()', () => {
     it('should clear all errors', () => {
       const { result } = renderHook(() => {
         return useForm({
-          initialValues: { username: undefined }
+          initialValues: { username: undefined },
         })
       })
 
@@ -208,7 +215,7 @@ describe('useForm()', () => {
     it('should clear all touched fields', () => {
       const { result } = renderHook(() => {
         return useForm({
-          initialValues: { username: undefined }
+          initialValues: { username: undefined },
         })
       })
 
@@ -227,7 +234,7 @@ describe('useForm()', () => {
     const { result } = renderHook(() => {
       return useForm({
         disabled: false,
-        initialValues
+        initialValues,
       })
     })
 
@@ -244,7 +251,7 @@ describe('useForm()', () => {
       it('should return custom props', () => {
         const props = result.current.getButtonProps({
           disabled: true,
-          type: 'submit'
+          type: 'submit',
         })
         expect(props).toBeDefined()
         expect(props.disabled).toBe(true)
@@ -258,7 +265,7 @@ describe('useForm()', () => {
         const { result } = renderHook(() => {
           return useForm({
             initialValues,
-            disableSubmitIfNotModified: true
+            disableSubmitIfNotModified: true,
           })
         })
         const props = result.current.getButtonProps({ type: 'submit' })
@@ -271,7 +278,7 @@ describe('useForm()', () => {
         const initialValues = { username: '' }
         const { result } = renderHook(() => {
           return useForm({
-            initialValues
+            initialValues,
           })
         })
         const props = result.current.getButtonProps({ type: 'reset' })
@@ -286,7 +293,7 @@ describe('useForm()', () => {
           return useForm({
             initialValues,
             disableSubmitIfNotModified: true,
-            onSubmit: () => new Promise(() => null)
+            onSubmit: () => new Promise(() => null),
           })
         })
         act(() => {
@@ -303,7 +310,7 @@ describe('useForm()', () => {
     const initialValues = { username: 'jalik' }
     const { result } = renderHook(() => {
       return useForm({
-        initialValues
+        initialValues,
       })
     })
 
@@ -321,7 +328,7 @@ describe('useForm()', () => {
       it('should return field props with passed props', () => {
         const passedProps = {
           required: true,
-          id: 'randomId'
+          id: 'randomId',
         }
         const props = result.current.getFieldProps('username', passedProps)
         expect(props).toBeDefined()
@@ -342,7 +349,7 @@ describe('useForm()', () => {
     const initialValues = { username: '' }
     const { result } = renderHook(() => {
       return useForm({
-        initialValues
+        initialValues,
       })
     })
 
@@ -361,7 +368,7 @@ describe('useForm()', () => {
       const initialValues = { username: 'jalik' }
       const { result } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
 
@@ -374,7 +381,7 @@ describe('useForm()', () => {
       const initialValues = { username: '' }
       const { result } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
 
@@ -392,7 +399,7 @@ describe('useForm()', () => {
         const initialValues = { username: undefined }
         const { result } = renderHook(() => {
           return useForm({
-            initialValues
+            initialValues,
           })
         })
         act(() => {
@@ -407,7 +414,7 @@ describe('useForm()', () => {
         const initialValues = { username: undefined }
         const { result } = renderHook(() => {
           return useForm({
-            initialValues
+            initialValues,
           })
         })
         act(() => {
@@ -425,8 +432,9 @@ describe('useForm()', () => {
 
       const { result } = renderHook(() =>
         useForm({
-          load
-        }))
+          load,
+        }),
+      )
 
       await act(async () => {
         // wait for load promise
@@ -464,7 +472,7 @@ describe('useForm()', () => {
       const initialValues = { username: 'jalik' }
       const { result } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
 
@@ -486,7 +494,7 @@ describe('useForm()', () => {
       const initialValues = { username: 'jalik' }
       const { result } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
 
@@ -506,18 +514,18 @@ describe('useForm()', () => {
       it('should reset given fields', () => {
         const initialValues = {
           username: 'jalik',
-          password: ''
+          password: '',
         }
         const { result } = renderHook(() => {
           return useForm({
-            initialValues
+            initialValues,
           })
         })
 
         act(() => {
           result.current.setValues({
             username: 'test',
-            password: 'secret'
+            password: 'secret',
           })
           result.current.resetValues(['password'])
         })
@@ -535,7 +543,7 @@ describe('useForm()', () => {
       const initialValues = { username: 'jalik' }
       const { result } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
 
@@ -553,8 +561,8 @@ describe('useForm()', () => {
         return useForm({
           initialValues: {
             username: undefined,
-            password: undefined
-          }
+            password: undefined,
+          },
         })
       })
 
@@ -574,15 +582,15 @@ describe('useForm()', () => {
         return useForm({
           initialValues: {
             username: undefined,
-            password: undefined
-          }
+            password: undefined,
+          },
         })
       })
 
       act(() => {
         result.current.setTouchedFields({
           username: true,
-          password: true
+          password: true,
         })
       })
 
@@ -597,15 +605,15 @@ describe('useForm()', () => {
           return useForm({
             initialValues: {
               username: undefined,
-              password: undefined
-            }
+              password: undefined,
+            },
           })
         })
 
         act(() => {
           result.current.setTouchedFields({
             username: false,
-            password: false
+            password: false,
           })
         })
 
@@ -623,8 +631,8 @@ describe('useForm()', () => {
           return useForm({
             initialValues: {
               username: 'a',
-              password: 'b'
-            }
+              password: 'b',
+            },
           })
         })
 
@@ -641,11 +649,11 @@ describe('useForm()', () => {
       it('should replace given values only', () => {
         const initialValues = {
           username: 'a',
-          password: ''
+          password: '',
         }
         const { result } = renderHook(() => {
           return useForm({
-            initialValues
+            initialValues,
           })
         })
 
@@ -667,7 +675,7 @@ describe('useForm()', () => {
       const { result } = renderHook(() => {
         return useForm({
           initialValues,
-          onSubmit
+          onSubmit,
         })
       })
 
@@ -686,7 +694,7 @@ describe('useForm()', () => {
           initialValues,
           validate: async () => {
             return { username: new Error('invalid') }
-          }
+          },
         })
       })
 
@@ -710,7 +718,7 @@ describe('useForm()', () => {
         const { result } = renderHook(() => {
           return useForm({
             initialValues,
-            onSubmit
+            onSubmit,
           })
         })
 
@@ -728,7 +736,7 @@ describe('useForm()', () => {
         const { result } = renderHook(() => {
           return useForm({
             initialValues,
-            onSubmit
+            onSubmit,
           })
         })
 
@@ -751,7 +759,7 @@ describe('useForm()', () => {
             if (name === 'username' && value == null) {
               return new Error('invalid')
             }
-          }
+          },
         })
       })
 
@@ -770,7 +778,7 @@ describe('useForm()', () => {
       const { result } = renderHook(() => {
         return useForm({
           initialValues,
-          validate
+          validate,
         })
       })
 
@@ -793,7 +801,7 @@ describe('useForm()', () => {
       const { result } = renderHook(() => {
         return useForm({
           initialValues,
-          validate
+          validate,
         })
       })
 
@@ -812,7 +820,7 @@ describe('useForm()', () => {
       const { result } = renderHook(() => {
         return useForm({
           initialValues,
-          validate
+          validate,
         })
       })
 
@@ -838,7 +846,7 @@ describe('useForm()', () => {
             if (name === 'username' && value == null) {
               return new Error('invalid')
             }
-          }
+          },
         })
       })
 
@@ -856,7 +864,7 @@ describe('useForm()', () => {
             initialValues,
             validateField: async () => {
               throw new Error('unknown error')
-            }
+            },
           })
         })
 

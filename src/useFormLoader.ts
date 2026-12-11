@@ -1,9 +1,10 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { useCallback, useEffect, useRef } from 'react'
+
 import { UseFormStateHook, Values } from './useFormState'
 import useMountedRef from './useMountedRef'
 
@@ -15,34 +16,25 @@ export type UseFormLoaderOptions<V extends Values, E, R> = {
   /**
    * Loads values.
    */
-  onLoad? (): Promise<V | undefined>;
+  onLoad?(): Promise<V | undefined>
   /**
    * Called when the values are loaded.
    * @param values
    */
-  onSuccess? (values: V | undefined): void;
+  onSuccess?(values: V | undefined): void
 }
 
 export type UseFormLoaderHook = {
-  load (): void;
+  load(): void
 }
 
-function useFormLoader<V extends Values, E, R> (options: UseFormLoaderOptions<V, E, R>): UseFormLoaderHook {
-  const {
-    formState,
-    onLoad,
-    onSuccess
-  } = options
+function useFormLoader<V extends Values, E, R>(
+  options: UseFormLoaderOptions<V, E, R>,
+): UseFormLoaderHook {
+  const { formState, onLoad, onSuccess } = options
 
-  const {
-    errorsRef,
-    initialValuesRef,
-    modifiedRef,
-    touchedRef,
-    valuesRef,
-    state,
-    setState
-  } = formState
+  const { errorsRef, initialValuesRef, modifiedRef, touchedRef, valuesRef, state, setState } =
+    formState
 
   const loaderRef = useRef(onLoad)
   const loadedRef = useRef<boolean>(false)
@@ -58,7 +50,7 @@ function useFormLoader<V extends Values, E, R> (options: UseFormLoaderOptions<V,
     setState((s) => ({
       ...s,
       loading: true,
-      loadError: undefined
+      loadError: undefined,
     }))
     return Promise.resolve(loaderRef.current())
       .then((result) => {
@@ -86,7 +78,7 @@ function useFormLoader<V extends Values, E, R> (options: UseFormLoaderOptions<V,
               values: result,
               initialized: true,
               loading: false,
-              loadError: undefined
+              loadError: undefined,
             }
           })
           if (onSuccess) {
@@ -98,10 +90,20 @@ function useFormLoader<V extends Values, E, R> (options: UseFormLoaderOptions<V,
         setState((s) => ({
           ...s,
           loading: false,
-          loadError: error
+          loadError: error,
         }))
       })
-  }, [errorsRef, initialValuesRef, modifiedRef, mountedRef, onSuccess, setState, state.loading, touchedRef, valuesRef])
+  }, [
+    errorsRef,
+    initialValuesRef,
+    modifiedRef,
+    mountedRef,
+    onSuccess,
+    setState,
+    state.loading,
+    touchedRef,
+    valuesRef,
+  ])
 
   useEffect(() => {
     loaderRef.current = onLoad
@@ -109,17 +111,19 @@ function useFormLoader<V extends Values, E, R> (options: UseFormLoaderOptions<V,
 
   useEffect(() => {
     // Load initial values.
-    if (!loadedRef.current &&
+    if (
+      !loadedRef.current &&
       loaderRef.current != null &&
       !state.initialized &&
       !state.loading &&
-      state.loadError == null) {
+      state.loadError == null
+    ) {
       load()
     }
   }, [load, state.initialized, state.loadError, state.loading])
 
   return {
-    load
+    load,
   }
 }
 

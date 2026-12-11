@@ -3,31 +3,36 @@
  * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function tests(mode: FormMode) {
   it('should remove items from a list', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues: { a: [1, 2, 3, 4] }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues: { a: [1, 2, 3, 4] },
+      }),
+    )
     expect(hook.result.current.getValue('a')).toStrictEqual([1, 2, 3, 4])
     act(() => hook.result.current.removeListItem('a', 0, 2))
     expect(hook.result.current.getValue('a')).toStrictEqual([2, 4])
   })
 
   it('should update errors state', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues: { a: [1, 2, 3, 4] },
-      initialErrors: {
-        'a[0]': 'invalid',
-        'a[1]': 'invalid'
-      }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues: { a: [1, 2, 3, 4] },
+        initialErrors: {
+          'a[0]': 'invalid',
+          'a[1]': 'invalid',
+        },
+      }),
+    )
     expect(hook.result.current.getError('a[0]')).toBe('invalid')
     expect(hook.result.current.getError('a[1]')).toBe('invalid')
     expect(hook.result.current.getError('a[2]')).toBe(undefined)
@@ -40,14 +45,16 @@ function tests (mode: FormMode) {
   })
 
   it('should update modified state', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues: { a: [1, 2, 3, 4] },
-      initialModified: {
-        'a[0]': true,
-        'a[1]': true
-      }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues: { a: [1, 2, 3, 4] },
+        initialModified: {
+          'a[0]': true,
+          'a[1]': true,
+        },
+      }),
+    )
     expect(hook.result.current.isModified('a[0]')).toBe(true)
     expect(hook.result.current.isModified('a[1]')).toBe(true)
     expect(hook.result.current.isModified('a[2]')).toBe(false)
@@ -60,14 +67,16 @@ function tests (mode: FormMode) {
   })
 
   it('should update touched state', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues: { a: [1, 2, 3, 4] },
-      initialTouched: {
-        'a[0]': true,
-        'a[1]': true
-      }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues: { a: [1, 2, 3, 4] },
+        initialTouched: {
+          'a[0]': true,
+          'a[1]': true,
+        },
+      }),
+    )
     expect(hook.result.current.isTouched('a[0]')).toBe(true)
     expect(hook.result.current.isTouched('a[1]')).toBe(true)
     expect(hook.result.current.isTouched('a[2]')).toBe(false)
@@ -80,11 +89,13 @@ function tests (mode: FormMode) {
   })
 
   it('should clear removed touched state from the public state', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues: { a: [{ b: 1 }, { b: 2 }] },
-      initialTouched: { 'a[0].b': true }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues: { a: [{ b: 1 }, { b: 2 }] },
+        initialTouched: { 'a[0].b': true },
+      }),
+    )
 
     act(() => hook.result.current.removeListItem('a', 0))
 
@@ -93,11 +104,13 @@ function tests (mode: FormMode) {
   })
 
   it('should clear removed modified state from the public state', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues: { a: [{ b: 1 }, { b: 2 }] },
-      initialModified: { 'a[0].b': true }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues: { a: [{ b: 1 }, { b: 2 }] },
+        initialModified: { 'a[0].b': true },
+      }),
+    )
 
     act(() => hook.result.current.removeListItem('a', 0))
 
@@ -106,25 +119,27 @@ function tests (mode: FormMode) {
   })
 
   it('should reindex states in nested lists', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues: { a: [{ b: [[{ c: 1 }], [{ c: 2 }]] }], other: { c: 3 } },
-      initialErrors: {
-        'a[0].b[0][0].c': 'invalid',
-        'a[0].b[1][0].c': 'invalid',
-        'other.c': 'invalid'
-      },
-      initialModified: {
-        'a[0].b[0][0].c': true,
-        'a[0].b[1][0].c': true,
-        'other.c': true
-      },
-      initialTouched: {
-        'a[0].b[0][0].c': true,
-        'a[0].b[1][0].c': true,
-        'other.c': true
-      }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues: { a: [{ b: [[{ c: 1 }], [{ c: 2 }]] }], other: { c: 3 } },
+        initialErrors: {
+          'a[0].b[0][0].c': 'invalid',
+          'a[0].b[1][0].c': 'invalid',
+          'other.c': 'invalid',
+        },
+        initialModified: {
+          'a[0].b[0][0].c': true,
+          'a[0].b[1][0].c': true,
+          'other.c': true,
+        },
+        initialTouched: {
+          'a[0].b[0][0].c': true,
+          'a[0].b[1][0].c': true,
+          'other.c': true,
+        },
+      }),
+    )
 
     act(() => hook.result.current.removeListItem('a[0].b', 0))
 
@@ -140,10 +155,12 @@ function tests (mode: FormMode) {
   })
 
   it('should remove multiple items using numeric index order', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues: { a: Array.from({ length: 12 }, (_, i) => i) }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues: { a: Array.from({ length: 12 }, (_, i) => i) },
+      }),
+    )
 
     act(() => hook.result.current.removeListItem('a', 2, 10))
 

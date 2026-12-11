@@ -1,20 +1,23 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function tests(mode: FormMode) {
   describe('without arguments', () => {
     it('should clear all modified fields', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialModified: { a: true }
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialModified: { a: true },
+        }),
+      )
       expect(hook.result.current.isModified('a')).toBe(true)
       act(() => hook.result.current.clearModifiedFields())
       expect(hook.result.current.isModified('a')).toBe(false)
@@ -23,14 +26,16 @@ function tests (mode: FormMode) {
 
   describe('with paths', () => {
     it('should clear specific modified fields', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialModified: {
-          a: true,
-          b: true,
-          c: true
-        }
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialModified: {
+            a: true,
+            b: true,
+            c: true,
+          },
+        }),
+      )
       expect(hook.result.current.isModified('a')).toBe(true)
       expect(hook.result.current.isModified('b')).toBe(true)
       act(() => hook.result.current.clearModifiedFields(['a', 'c']))

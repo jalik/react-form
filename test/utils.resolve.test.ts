@@ -1,9 +1,10 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { describe, expect, it } from 'vitest'
+
 import { resolve } from '../src/utils'
 
 describe('resolve(path, context)', () => {
@@ -12,17 +13,17 @@ describe('resolve(path, context)', () => {
       42,
       {
         array: [],
-        string: 'text'
-      }
+        string: 'text',
+      },
     ],
     bool: true,
     date: new Date(),
     number: 1,
     object: {
       array: [{ array: [null, { object: { field: null } }] }],
-      object: {}
+      object: {},
     },
-    string: 'text'
+    string: 'text',
   }
 
   describe('with invalid path', () => {
@@ -65,8 +66,7 @@ describe('resolve(path, context)', () => {
 
   describe('resolve("", null)', () => {
     it('should return null', () => {
-      expect(resolve('', null))
-        .toBeNull()
+      expect(resolve('', null)).toBeNull()
     })
   })
 
@@ -80,77 +80,73 @@ describe('resolve(path, context)', () => {
 
   describe('resolve(null, context)', () => {
     it('should throw an error', () => {
-      expect(() => resolve(
-        // @ts-expect-error path must be a string
-        null,
-        context
-      )).toThrow()
+      expect(() =>
+        resolve(
+          // @ts-expect-error path must be a string
+          null,
+          context,
+        ),
+      ).toThrow()
     })
   })
 
   describe('resolve(undefined, context)', () => {
     it('should throw an error', () => {
-      expect(() => resolve(
-        // @ts-expect-error path must be a string
-        undefined,
-        context
-      )).toThrow()
+      expect(() =>
+        resolve(
+          // @ts-expect-error path must be a string
+          undefined,
+          context,
+        ),
+      ).toThrow()
     })
   })
 
   describe('resolve("object .array", context)', () => {
     it('should throw a SyntaxError', () => {
-      expect(() => resolve('object .array', context))
-        .toThrow(SyntaxError)
+      expect(() => resolve('object .array', context)).toThrow(SyntaxError)
     })
   })
 
   describe('resolve("object.", context)', () => {
     it('should throw a SyntaxError', () => {
-      expect(() => resolve('object.', context))
-        .toThrow(SyntaxError)
+      expect(() => resolve('object.', context)).toThrow(SyntaxError)
     })
   })
 
   describe('resolve("object. array", context)', () => {
     it('should throw a SyntaxError', () => {
-      expect(() => resolve('object. array', context))
-        .toThrow(SyntaxError)
+      expect(() => resolve('object. array', context)).toThrow(SyntaxError)
     })
   })
 
   describe('resolve("array [0]", context)', () => {
     it('should throw a SyntaxError', () => {
-      expect(() => resolve('array [0]', context))
-        .toThrow(SyntaxError)
+      expect(() => resolve('array [0]', context)).toThrow(SyntaxError)
     })
   })
 
   describe('resolve("array[ 0]", context)', () => {
     it('should not throw a SyntaxError', () => {
-      expect(() => resolve('array[ 0]', context))
-        .not.toThrow(SyntaxError)
+      expect(() => resolve('array[ 0]', context)).not.toThrow(SyntaxError)
     })
   })
 
   describe('resolve("array[0 ]", context)', () => {
     it('should not throw a SyntaxError', () => {
-      expect(() => resolve('array[0 ]', context))
-        .not.toThrow(SyntaxError)
+      expect(() => resolve('array[0 ]', context)).not.toThrow(SyntaxError)
     })
   })
 
   describe('resolve("array[0", context)', () => {
     it('should throw a SyntaxError', () => {
-      expect(() => resolve('array[0', context))
-        .toThrow(SyntaxError)
+      expect(() => resolve('array[0', context)).toThrow(SyntaxError)
     })
   })
 
   describe('resolve("array0]", context)', () => {
     it('should throw a SyntaxError', () => {
-      expect(() => resolve('array0]', context))
-        .toThrow(SyntaxError)
+      expect(() => resolve('array0]', context)).toThrow(SyntaxError)
     })
   })
 
@@ -158,64 +154,55 @@ describe('resolve(path, context)', () => {
 
   describe('resolve("", context)', () => {
     it('should return context', () => {
-      expect(resolve('', context))
-        .toBe(context)
+      expect(resolve('', context)).toBe(context)
     })
   })
 
   describe('resolve("undefined", context)', () => {
     it('should return undefined', () => {
-      expect(resolve('undefined', context))
-        .toBe(undefined)
+      expect(resolve('undefined', context)).toBe(undefined)
     })
   })
 
   describe('resolve("undefined.undefined", context)', () => {
     it('should return undefined', () => {
-      expect(resolve('undefined.undefined', context))
-        .toBe(undefined)
+      expect(resolve('undefined.undefined', context)).toBe(undefined)
     })
   })
 
   describe('resolve("array", context)', () => {
     it('should return the array value', () => {
-      expect(resolve('array', context))
-        .toBe(context.array)
+      expect(resolve('array', context)).toBe(context.array)
     })
   })
 
   describe('resolve("bool", context)', () => {
     it('should return the boolean value', () => {
-      expect(resolve('bool', context))
-        .toBe(context.bool)
+      expect(resolve('bool', context)).toBe(context.bool)
     })
   })
 
   describe('resolve("date", context)', () => {
     it('should return the date value', () => {
-      expect(resolve('date', context))
-        .toBe(context.date)
+      expect(resolve('date', context)).toBe(context.date)
     })
   })
 
   describe('resolve("number", context)', () => {
     it('should return the number value', () => {
-      expect(resolve('number', context))
-        .toBe(context.number)
+      expect(resolve('number', context)).toBe(context.number)
     })
   })
 
   describe('resolve("object", context)', () => {
     it('should return the object value', () => {
-      expect(resolve('object', context))
-        .toMatchObject(context.object)
+      expect(resolve('object', context)).toMatchObject(context.object)
     })
   })
 
   describe('resolve("string", context)', () => {
     it('should return the string value', () => {
-      expect(resolve('string', context))
-        .toBe(context.string)
+      expect(resolve('string', context)).toBe(context.string)
     })
   })
 
@@ -223,36 +210,31 @@ describe('resolve(path, context)', () => {
 
   describe('resolve("object.object", context)', () => {
     it('should return the attribute of the nested object', () => {
-      expect(resolve('object.object', context))
-        .toMatchObject(context.object.object)
+      expect(resolve('object.object', context)).toMatchObject(context.object.object)
     })
   })
 
   describe('resolve("object[object]", context)', () => {
     it('should return the attribute of the nested object', () => {
-      expect(resolve('object[object]', context))
-        .toMatchObject(context.object.object)
+      expect(resolve('object[object]', context)).toMatchObject(context.object.object)
     })
   })
 
   describe('resolve("object.array", context)', () => {
     it('should return the array of the nested object', () => {
-      expect(resolve('object.array', context))
-        .toBe(context.object.array)
+      expect(resolve('object.array', context)).toBe(context.object.array)
     })
   })
 
   describe('resolve("object[array]", context)', () => {
     it('should return the array of the nested object', () => {
-      expect(resolve('object[array]', context))
-        .toBe(context.object.array)
+      expect(resolve('object[array]', context)).toBe(context.object.array)
     })
   })
 
   describe('resolve("object.array[0]", context)', () => {
     it('should return the value of the nested array index', () => {
-      expect(resolve('object.array[0]', context))
-        .toBe(context.object.array[0])
+      expect(resolve('object.array[0]', context)).toBe(context.object.array[0])
     })
   })
 
@@ -260,22 +242,19 @@ describe('resolve(path, context)', () => {
 
   describe('resolve("array[]", context)', () => {
     it('should throw a SyntaxError', () => {
-      expect(() => resolve('array[]', context))
-        .toThrow(SyntaxError)
+      expect(() => resolve('array[]', context)).toThrow(SyntaxError)
     })
   })
 
   describe('resolve("array[0]", context)', () => {
     it('should return the value of the array at index 0', () => {
-      expect(resolve('array[0]', context))
-        .toBe(context.array[0])
+      expect(resolve('array[0]', context)).toBe(context.array[0])
     })
   })
 
   describe('resolve("array.0", context)', () => {
     it('should return the value of the array at index 0', () => {
-      expect(resolve('array.0', context))
-        .toBe(context.array[0])
+      expect(resolve('array.0', context)).toBe(context.array[0])
     })
   })
 
@@ -323,8 +302,9 @@ describe('resolve(path, context)', () => {
 
   describe('resolve("object.array[0][array][1].object[field]", context)', () => {
     it('should return deep nested value', () => {
-      expect(resolve('object.array[0][array][1].object[field]', context))
-        .toBe(context.object.array[0].array[1]?.object.field)
+      expect(resolve('object.array[0][array][1].object[field]', context)).toBe(
+        context.object.array[0].array[1]?.object.field,
+      )
     })
   })
 })

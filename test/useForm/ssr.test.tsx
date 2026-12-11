@@ -3,24 +3,25 @@
  * Copyright (c) 2026 Karl STEIN
  */
 
+import { act } from '@testing-library/react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
-import { act } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+
 import { Field, Form, useForm } from '../../src'
 
 type FormsProps = {
-  revision: number;
+  revision: number
 }
 
-function TestForm (props: { name: string } & FormsProps) {
+function TestForm(props: { name: string } & FormsProps) {
   const { name, revision } = props
   const form = useForm({
     initialValues: {
       checked: false,
       choice: 'first',
-      name: ''
-    }
+      name: '',
+    },
   })
 
   return (
@@ -34,7 +35,7 @@ function TestForm (props: { name: string } & FormsProps) {
   )
 }
 
-function Forms (props: FormsProps) {
+function Forms(props: FormsProps) {
   return (
     <>
       <TestForm name="first" revision={props.revision} />
@@ -43,9 +44,8 @@ function Forms (props: FormsProps) {
   )
 }
 
-function getIds (container: ParentNode): string[] {
-  return Array.from(container.querySelectorAll('form, input'))
-    .map((element) => element.id)
+function getIds(container: ParentNode): string[] {
+  return Array.from(container.querySelectorAll('form, input')).map((element) => element.id)
 }
 
 describe('useForm server rendering', () => {
@@ -60,9 +60,11 @@ describe('useForm server rendering', () => {
 
     const hydrationErrors: unknown[] = []
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
-    const root = await act(async () => hydrateRoot(container, <Forms revision={0} />, {
-      onRecoverableError: (error) => hydrationErrors.push(error)
-    }))
+    const root = await act(async () =>
+      hydrateRoot(container, <Forms revision={0} />, {
+        onRecoverableError: (error) => hydrationErrors.push(error),
+      }),
+    )
 
     try {
       expect(hydrationErrors).toEqual([])

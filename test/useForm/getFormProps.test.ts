@@ -1,19 +1,22 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
 import { ComponentProps } from 'react'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function tests(mode: FormMode) {
   describe('without custom props', () => {
-    const hook = renderHook(() => useForm({
-      mode
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+      }),
+    )
     const props = hook.result.current.getFormProps()
 
     it('should set onReset attribute', () => {
@@ -26,9 +29,11 @@ function tests (mode: FormMode) {
   })
 
   describe('with custom props', () => {
-    const hook = renderHook(() => useForm({
-      mode
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+      }),
+    )
     const customProps: ComponentProps<'form'> = { className: 'test' }
     const props = hook.result.current.getFormProps(customProps)
 

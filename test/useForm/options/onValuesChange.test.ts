@@ -1,11 +1,12 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it, vi } from 'vitest'
-import useForm from '../../../src/useForm'
 import { act, renderHook } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+
+import useForm from '../../../src/useForm'
 
 describe('useForm({ onValuesChange })', () => {
   describe('with undefined', () => {
@@ -19,9 +20,11 @@ describe('useForm({ onValuesChange })', () => {
   describe('with a function', () => {
     it('should call the function on values change', () => {
       const callback = vi.fn()
-      const hook = renderHook(() => useForm({
-        onValuesChange: callback
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          onValuesChange: callback,
+        }),
+      )
       expect(callback).toHaveBeenCalledTimes(0)
       act(() => hook.result.current.setValue('test', true))
       expect(callback).toHaveBeenCalledTimes(1)

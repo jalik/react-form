@@ -1,16 +1,17 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2023 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { describe, expect, it } from 'vitest'
+
 import { build } from '../src/utils'
 
 describe('build(path, value, context)', () => {
   describe('with invalid path', () => {
     const context = {
       my: { test: false },
-      list: [1, 2]
+      list: [1, 2],
     }
 
     it('should throw an error', () => {
@@ -84,8 +85,9 @@ describe('build(path, value, context)', () => {
 
   describe('with undefined context', () => {
     it('should return an object', () => {
-      expect(build('user.address', 'Tahiti', undefined))
-        .toStrictEqual({ user: { address: 'Tahiti' } })
+      expect(build('user.address', 'Tahiti', undefined)).toStrictEqual({
+        user: { address: 'Tahiti' },
+      })
     })
   })
 
@@ -94,11 +96,13 @@ describe('build(path, value, context)', () => {
       const result = build('user.address', 'Tahiti', { user: { address: undefined } })
       expect(result).toStrictEqual({ user: { address: 'Tahiti' } })
 
-      expect(build('[user].address', 'Tahiti', { user: undefined }))
-        .toStrictEqual({ user: { address: 'Tahiti' } })
+      expect(build('[user].address', 'Tahiti', { user: undefined })).toStrictEqual({
+        user: { address: 'Tahiti' },
+      })
 
-      expect(build('[user].address', 'Tahiti', { user: { address: undefined } }))
-        .toStrictEqual({ user: { address: 'Tahiti' } })
+      expect(build('[user].address', 'Tahiti', { user: { address: undefined } })).toStrictEqual({
+        user: { address: 'Tahiti' },
+      })
     })
   })
 
@@ -116,52 +120,46 @@ describe('build(path, value, context)', () => {
     const originalObj = {
       array: [],
       date,
-      object: { bool: false }
+      object: { bool: false },
     }
     build('array[1]', 42, originalObj)
     build('object', null, originalObj)
-    expect(originalObj)
-      .toMatchObject({
-        array: [],
-        date,
-        object: { bool: false }
-      })
+    expect(originalObj).toMatchObject({
+      array: [],
+      date,
+      object: { bool: false },
+    })
   })
 
   // Building root attribute.
 
   describe('build("array", [], {})', () => {
     it('should return { array: [] }', () => {
-      expect(build('array', [], {}))
-        .toMatchObject({ array: [] })
+      expect(build('array', [], {})).toMatchObject({ array: [] })
     })
   })
 
   describe('build("bool", true, {})', () => {
     it('should return { bool: true }', () => {
-      expect(build('bool', true, {}))
-        .toMatchObject({ bool: true })
+      expect(build('bool', true, {})).toMatchObject({ bool: true })
     })
   })
 
   describe('build("number", 42, {})', () => {
     it('should return { number: 42 }', () => {
-      expect(build('number', 42, {}))
-        .toMatchObject({ number: 42 })
+      expect(build('number', 42, {})).toMatchObject({ number: 42 })
     })
   })
 
   describe('build("object", {}, {})', () => {
     it('should return { object: {} }', () => {
-      expect(build('object', {}, {}))
-        .toMatchObject({ object: {} })
+      expect(build('object', {}, {})).toMatchObject({ object: {} })
     })
   })
 
   describe('build("string", "text", {})', () => {
     it('should return { string: "text" }', () => {
-      expect(build('string', 'text', {}))
-        .toMatchObject({ string: 'text' })
+      expect(build('string', 'text', {})).toMatchObject({ string: 'text' })
     })
   })
 
@@ -169,36 +167,31 @@ describe('build(path, value, context)', () => {
 
   describe('build("object.object", {}, {})', () => {
     it('should return { object: { object: {} } }', () => {
-      expect(build('object.object', {}, {}))
-        .toMatchObject({ object: { object: {} } })
+      expect(build('object.object', {}, {})).toMatchObject({ object: { object: {} } })
     })
   })
 
   describe('build("object[object]", {}, {})', () => {
     it('should return { object: { object: {} } }', () => {
-      expect(build('object[object]', {}, {}))
-        .toMatchObject({ object: { object: {} } })
+      expect(build('object[object]', {}, {})).toMatchObject({ object: { object: {} } })
     })
   })
 
   describe('build("object.array", [], {})', () => {
     it('should return { object: { array: [] } }', () => {
-      expect(build('object.array', [], {}))
-        .toMatchObject({ object: { array: [] } })
+      expect(build('object.array', [], {})).toMatchObject({ object: { array: [] } })
     })
   })
 
   describe('build("object[array]", [], {})', () => {
     it('should return { object: { array: [] } }', () => {
-      expect(build('object[array]', [], {}))
-        .toMatchObject({ object: { array: [] } })
+      expect(build('object[array]', [], {})).toMatchObject({ object: { array: [] } })
     })
   })
 
   describe('build("object.array[0]", 42, {})', () => {
     it('should return { object: { array: [42] } }', () => {
-      expect(build('object.array[0]', 42, {}))
-        .toMatchObject({ object: { array: [42] } })
+      expect(build('object.array[0]', 42, {})).toMatchObject({ object: { array: [42] } })
     })
   })
 
@@ -206,57 +199,59 @@ describe('build(path, value, context)', () => {
 
   describe('build("array[]", null, {})', () => {
     it('should throw a SyntaxError', () => {
-      expect(() => build('array[]', null, {}))
-        .toThrow(SyntaxError)
+      expect(() => build('array[]', null, {})).toThrow(SyntaxError)
     })
   })
 
   describe('build("array[0]", 42, {})', () => {
     it('should return { array: [42] }', () => {
-      expect(build('array[0]', 42, {}))
-        .toMatchObject({ array: [42] })
+      expect(build('array[0]', 42, {})).toMatchObject({ array: [42] })
     })
   })
 
   describe('build("array.0", 42, {})', () => {
     it('should return { array: [42] }', () => {
-      expect(build('array.0', 42, {}))
-        .toMatchObject({ array: [42] })
+      expect(build('array.0', 42, {})).toMatchObject({ array: [42] })
     })
   })
 
   describe('build("array.1.string", "text", {})', () => {
     it('should return { array: [undefined, { string: "text" }] }', () => {
-      expect(build('array.1.string', 'text', {}))
-        .toMatchObject({ array: [undefined, { string: 'text' }] })
+      expect(build('array.1.string', 'text', {})).toMatchObject({
+        array: [undefined, { string: 'text' }],
+      })
     })
   })
 
   describe('build("array[1].string", "text", {})', () => {
     it('should return { array: [undefined, { string: "text" }] }', () => {
-      expect(build('array[1].string', 'text', {}))
-        .toMatchObject({ array: [undefined, { string: 'text' }] })
+      expect(build('array[1].string', 'text', {})).toMatchObject({
+        array: [undefined, { string: 'text' }],
+      })
     })
   })
 
   describe('build("array[1][string]", "text", {})', () => {
     it('should return { array: [undefined, { string: "text" }] }', () => {
-      expect(build('array[1][string]', 'text', {}))
-        .toMatchObject({ array: [undefined, { string: 'text' }] })
+      expect(build('array[1][string]', 'text', {})).toMatchObject({
+        array: [undefined, { string: 'text' }],
+      })
     })
   })
 
   describe('build("array[1].array[0]", "42", {})', () => {
     it('should return { array: [undefined, { array: [42] }] }', () => {
-      expect(build('array[1].array[0]', 42, {}))
-        .toMatchObject({ array: [undefined, { array: [42] }] })
+      expect(build('array[1].array[0]', 42, {})).toMatchObject({
+        array: [undefined, { array: [42] }],
+      })
     })
   })
 
   describe('build("array[1][array][0]", "42", {})', () => {
     it('should return { array: [undefined, { array: [42] }] }', () => {
-      expect(build('array[1][array][0]', 42, {}))
-        .toMatchObject({ array: [undefined, { array: [42] }] })
+      expect(build('array[1][array][0]', 42, {})).toMatchObject({
+        array: [undefined, { array: [42] }],
+      })
     })
   })
 
@@ -264,24 +259,25 @@ describe('build(path, value, context)', () => {
 
   describe('build("object.array[0][array][1].object[number]", 42, {})', () => {
     it('should return deep nested object', () => {
-      expect(build('object.array[0][array][1].object[number]', 42, {}))
-        .toMatchObject({ object: { array: [{ array: [undefined, { object: { number: 42 } }] }] } })
+      expect(build('object.array[0][array][1].object[number]', 42, {})).toMatchObject({
+        object: { array: [{ array: [undefined, { object: { number: 42 } }] }] },
+      })
     })
   })
 
   describe('flatten and reconstruct with keys containing spaces', () => {
     it('should correctly build objects with keys containing spaces (attrs.my attr = attrs[my attr])', () => {
-      expect(build('attrs.my attr', 'value', {}))
-        .toMatchObject({ attrs: { 'my attr': 'value' } })
+      expect(build('attrs.my attr', 'value', {})).toMatchObject({ attrs: { 'my attr': 'value' } })
 
-      expect(build('attrs[my attr]', 'value', {}))
-        .toMatchObject({ attrs: { 'my attr': 'value' } })
+      expect(build('attrs[my attr]', 'value', {})).toMatchObject({ attrs: { 'my attr': 'value' } })
 
-      expect(build('attrs.my attr.sub attr', 'value', {}))
-        .toMatchObject({ attrs: { 'my attr': { 'sub attr': 'value' } } })
+      expect(build('attrs.my attr.sub attr', 'value', {})).toMatchObject({
+        attrs: { 'my attr': { 'sub attr': 'value' } },
+      })
 
-      expect(build('attrs[my attr][sub attr]', 'value', {}))
-        .toMatchObject({ attrs: { 'my attr': { 'sub attr': 'value' } } })
+      expect(build('attrs[my attr][sub attr]', 'value', {})).toMatchObject({
+        attrs: { 'my attr': { 'sub attr': 'value' } },
+      })
     })
   })
 })

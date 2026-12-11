@@ -1,26 +1,29 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
+import { describe, expect, it } from 'vitest'
+
 import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
 import { filterErrors } from '../../src/useFormErrors'
 
-function tests (mode: FormMode) {
+function tests(mode: FormMode) {
   describe('without arguments', () => {
     it('should reset all values', () => {
       const initialValues = {
         a: 1,
         b: 2,
-        c: 3
+        c: 3,
       }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues,
+        }),
+      )
       expect(hook.result.current.getValues()).toStrictEqual(initialValues)
       act(() => hook.result.current.setValues({ b: 999 }))
       expect(hook.result.current.getValues()).not.toStrictEqual(initialValues)
@@ -32,12 +35,14 @@ function tests (mode: FormMode) {
       const initialErrors = {
         a: 'invalid',
         b: 'invalid',
-        c: 'invalid'
+        c: 'invalid',
       }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialErrors
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialErrors,
+        }),
+      )
       expect(hook.result.current.getErrors()).toStrictEqual(initialErrors)
       expect(hook.result.current.errors).toStrictEqual(initialErrors)
       act(() => hook.result.current.setErrors({ b: null }, { forceUpdate: true }))
@@ -52,18 +57,25 @@ function tests (mode: FormMode) {
       const initialModified = {
         a: true,
         b: true,
-        c: true
+        c: true,
       }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialModified
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialModified,
+        }),
+      )
       expect(hook.result.current.getModifiedFields()).toStrictEqual(initialModified)
       expect(hook.result.current.modifiedFields).toStrictEqual(initialModified)
-      act(() => hook.result.current.setValues({ b: null }, {
-        forceUpdate: true,
-        partial: false
-      }))
+      act(() =>
+        hook.result.current.setValues(
+          { b: null },
+          {
+            forceUpdate: true,
+            partial: false,
+          },
+        ),
+      )
       expect(hook.result.current.getModifiedFields()).not.toStrictEqual(initialModified)
       expect(hook.result.current.modifiedFields).not.toStrictEqual(initialModified)
       act(() => hook.result.current.resetValues())
@@ -75,12 +87,14 @@ function tests (mode: FormMode) {
       const initialTouched = {
         a: true,
         b: true,
-        c: true
+        c: true,
       }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialTouched
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialTouched,
+        }),
+      )
       expect(hook.result.current.getTouchedFields()).toStrictEqual(initialTouched)
       expect(hook.result.current.touchedFields).toStrictEqual(initialTouched)
       act(() => hook.result.current.setTouchedFields({ b: false }, { forceUpdate: true }))
@@ -97,13 +111,15 @@ function tests (mode: FormMode) {
       const initialValues = {
         a: 1,
         b: 2,
-        c: 3
+        c: 3,
       }
       const nextValues = { b: 0 }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues,
+        }),
+      )
       expect(hook.result.current.getValues()).toStrictEqual(initialValues)
       act(() => hook.result.current.setValues(nextValues))
       expect(hook.result.current.getValues()).toStrictEqual(nextValues)
@@ -117,17 +133,19 @@ function tests (mode: FormMode) {
       const initialErrors = {
         a: 'invalid',
         b: 'invalid',
-        c: 'invalid'
+        c: 'invalid',
       }
       const nextErrors = {
         a: undefined,
         b: undefined,
-        c: undefined
+        c: undefined,
       }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialErrors
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialErrors,
+        }),
+      )
       expect(hook.result.current.getErrors()).toStrictEqual(initialErrors)
       act(() => hook.result.current.setErrors(nextErrors))
       expect(hook.result.current.getErrors()).toStrictEqual(filterErrors(nextErrors))
@@ -141,17 +159,19 @@ function tests (mode: FormMode) {
       const initialModified = {
         a: true,
         b: true,
-        c: true
+        c: true,
       }
       const nextModified = {
         a: false,
         b: false,
-        c: false
+        c: false,
       }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialModified
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialModified,
+        }),
+      )
       expect(hook.result.current.getModifiedFields()).toStrictEqual(initialModified)
       act(() => hook.result.current.setValues(nextModified))
       expect(hook.result.current.isModified('a')).toBe(nextModified.a)
@@ -167,17 +187,19 @@ function tests (mode: FormMode) {
       const initialTouched = {
         a: true,
         b: true,
-        c: true
+        c: true,
       }
       const nextTouched = {
         a: false,
         b: false,
-        c: false
+        c: false,
       }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialTouched
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialTouched,
+        }),
+      )
       expect(hook.result.current.getTouchedFields()).toStrictEqual(initialTouched)
       act(() => hook.result.current.setTouchedFields(nextTouched))
       expect(hook.result.current.isTouched('a')).toBe(nextTouched.a)

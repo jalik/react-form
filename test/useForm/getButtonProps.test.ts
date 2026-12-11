@@ -1,14 +1,15 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function tests(mode: FormMode) {
   // describe('with type="reset"', () => {
   //   const initialValues = {
   //     a: 1,
@@ -66,10 +67,12 @@ function tests (mode: FormMode) {
 
   describe('with form disabled = true', () => {
     it('should be disabled', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        disabled: true
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          disabled: true,
+        }),
+      )
       const props = hook.result.current.getButtonProps()
       expect(props.disabled).toBe(true)
     })
@@ -77,11 +80,13 @@ function tests (mode: FormMode) {
 
   describe('with form disabled = false', () => {
     it('should not be disabled', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues: {},
-        disabled: false
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues: {},
+          disabled: false,
+        }),
+      )
       const props = hook.result.current.getButtonProps()
       expect(props.disabled).toBeFalsy()
     })

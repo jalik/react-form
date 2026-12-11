@@ -1,11 +1,11 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { RefObject, useEffect, useRef } from 'react'
 
-function useMountedRef (): RefObject<boolean> {
+function useMountedRef(): RefObject<boolean> {
   const mountedRef = useRef<boolean>(false)
 
   useEffect(() => {

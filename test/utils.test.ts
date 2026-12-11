@@ -1,9 +1,10 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2024 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { describe, expect, it } from 'vitest'
+
 import {
   getCheckedValues,
   getFieldId,
@@ -11,7 +12,7 @@ import {
   inputValue,
   isMultipleFieldElement,
   parseInputValue,
-  randomKey
+  randomKey,
 } from '../src/utils'
 
 describe('getFieldId(name, value)', () => {

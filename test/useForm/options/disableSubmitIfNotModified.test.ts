@@ -1,25 +1,28 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import useForm from '../../../src/useForm'
-import { FormMode } from '../../../src'
+import { describe, expect, it } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../../src'
+import useForm from '../../../src/useForm'
+
+function tests(mode: FormMode) {
   const initialValues = { a: 1 }
 
   describe('with disableSubmitIfNotModified = true', () => {
     describe('with form not modified', () => {
       it('should disable submit button', () => {
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues,
-          disableSubmitIfNotModified: true,
-          forceUpdateOnStatusChange: true
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+            disableSubmitIfNotModified: true,
+            forceUpdateOnStatusChange: true,
+          }),
+        )
         expect(hook.result.current.isModified()).toBe(false)
         expect(hook.result.current.getButtonProps({ type: 'submit' }).disabled).toBe(true)
       })
@@ -27,12 +30,14 @@ function tests (mode: FormMode) {
 
     describe('with form modified', () => {
       it('should not disable submit button', () => {
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues,
-          initialModified: { a: true },
-          disableSubmitIfNotModified: true
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+            initialModified: { a: true },
+            disableSubmitIfNotModified: true,
+          }),
+        )
         expect(hook.result.current.isModified()).toBe(true)
         expect(hook.result.current.getButtonProps({ type: 'submit' }).disabled).toBe(false)
       })
@@ -42,11 +47,13 @@ function tests (mode: FormMode) {
   describe('with disableSubmitIfNotModified = false', () => {
     describe('with form not modified', () => {
       it('should disable submit button', () => {
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues,
-          disableSubmitIfNotModified: false
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+            disableSubmitIfNotModified: false,
+          }),
+        )
         expect(hook.result.current.isModified()).toBe(false)
         expect(hook.result.current.getButtonProps({ type: 'submit' }).disabled).toBe(false)
       })
@@ -54,12 +61,14 @@ function tests (mode: FormMode) {
 
     describe('with form modified', () => {
       it('should not disable submit button', () => {
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues,
-          initialModified: { a: true },
-          disableSubmitIfNotModified: false
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+            initialModified: { a: true },
+            disableSubmitIfNotModified: false,
+          }),
+        )
         expect(hook.result.current.isModified()).toBe(true)
         expect(hook.result.current.getButtonProps({ type: 'submit' }).disabled).toBe(false)
       })

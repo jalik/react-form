@@ -1,16 +1,17 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { useCallback } from 'react'
+
 import {
   FieldPath,
   FormMode,
   ModifiedState,
   TouchedState,
   UseFormStateHook,
-  Values
+  Values,
 } from './useFormState'
 import { hasTrueValues } from './utils'
 
@@ -18,15 +19,15 @@ export type UseFormStatusOptions<V extends Values, E, R> = {
   /**
    * Update the form when it is modified or touched (happens only at the form level).
    */
-  forceUpdateOnStatusChange?: boolean;
+  forceUpdateOnStatusChange?: boolean
   /**
    * The form state hook.
    */
-  formState: UseFormStateHook<V, E, R>;
+  formState: UseFormStateHook<V, E, R>
   /**
    * The form mode.
    */
-  mode: FormMode;
+  mode: FormMode
 }
 
 export type UseFormStatusHook<V extends Values> = {
@@ -35,293 +36,303 @@ export type UseFormStatusHook<V extends Values> = {
    * @param paths
    * @param options
    */
-  clearModifiedFields (
+  clearModifiedFields(
     paths?: FieldPath<V>[],
     options?: {
       forceUpdate?: boolean
-    }
-  ): void;
+    },
+  ): void
   /**
    * Clears the touched state of given paths or all paths.
    * @param paths
    * @param options
    */
-  clearTouchedFields (
+  clearTouchedFields(
     paths?: FieldPath<V>[],
     options?: {
       forceUpdate?: boolean
-    }
-  ): void;
+    },
+  ): void
   /**
    * Returns modified fields.
    */
-  getModifiedFields (): ModifiedState;
+  getModifiedFields(): ModifiedState
   /**
    * Returns modified fields.
    */
-  getTouchedFields (): TouchedState;
+  getTouchedFields(): TouchedState
   /**
    * Tells if the field was modified else the form if no path is passed.
    * @param path
    */
-  isModified (path?: FieldPath<V>): boolean;
+  isModified(path?: FieldPath<V>): boolean
   /**
    * Tells if the field was touched else the form if no path is passed.
    * @param path
    */
-  isTouched (path?: FieldPath<V>): boolean;
+  isTouched(path?: FieldPath<V>): boolean
   /**
    * Resets the modified state of given paths or all paths.
    * @param paths
    * @param options
    */
-  resetModifiedFields (
+  resetModifiedFields(
     paths?: FieldPath<V>[],
     options?: {
       forceUpdate?: boolean
-    }
-  ): void;
+    },
+  ): void
   /**
    * Resets the touched state of given paths or all paths.
    * @param paths
    * @param options
    */
-  resetTouchedFields (
+  resetTouchedFields(
     paths?: FieldPath<V>[],
     options?: {
       forceUpdate?: boolean
-    }
-  ): void;
+    },
+  ): void
   /**
    * Sets the modified state of a path.
    * @param path
    * @param value
    * @param options
    */
-  setModifiedField (
+  setModifiedField(
     path: FieldPath<V>,
     value: boolean,
     options?: {
-      forceUpdate?: boolean,
-    }
-  ): void;
+      forceUpdate?: boolean
+    },
+  ): void
   /**
    * Sets the modified state for given paths or all paths.
    * @param values
    * @param options
    */
-  setModifiedFields (
+  setModifiedFields(
     values: ModifiedState,
     options?: {
-      forceUpdate?: boolean,
-      partial?: boolean,
-    }
-  ): void;
+      forceUpdate?: boolean
+      partial?: boolean
+    },
+  ): void
   /**
    * Sets the touched state of a path.
    * @param path
    * @param value
    * @param options
    */
-  setTouchedField (
+  setTouchedField(
     path: FieldPath<V>,
     value: boolean,
     options?: {
-      forceUpdate?: boolean,
-    }
-  ): void;
+      forceUpdate?: boolean
+    },
+  ): void
   /**
    * Sets the touched state for given paths or all paths.
    * @param values
    * @param options
    */
-  setTouchedFields (
+  setTouchedFields(
     values: TouchedState,
     options?: {
-      forceUpdate?: boolean,
-      partial?: boolean,
-    }
-  ): void;
+      forceUpdate?: boolean
+      partial?: boolean
+    },
+  ): void
 }
 
-function useFormStatus<V extends Values, E, R> (options: UseFormStatusOptions<V, E, R>): UseFormStatusHook<V> {
-  const {
-    forceUpdateOnStatusChange,
-    formState,
-    mode
-  } = options
+function useFormStatus<V extends Values, E, R>(
+  options: UseFormStatusOptions<V, E, R>,
+): UseFormStatusHook<V> {
+  const { forceUpdateOnStatusChange, formState, mode } = options
 
-  const {
-    state,
-    modifiedRef,
-    touchedRef,
-    setState
-  } = formState
+  const { state, modifiedRef, touchedRef, setState } = formState
 
-  const {
-    initialModified,
-    initialTouched
-  } = state
+  const { initialModified, initialTouched } = state
 
   // MODIFIED
 
-  const clearModifiedFields = useCallback<UseFormStatusHook<V>['clearModifiedFields']>((paths, opts) => {
-    const { forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
+  const clearModifiedFields = useCallback<UseFormStatusHook<V>['clearModifiedFields']>(
+    (paths, opts) => {
+      const { forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
 
-    if (paths) {
-      for (let i = 0; i < paths.length; i++) {
-        const path = paths[i]
-        delete modifiedRef.current[path]
+      if (paths) {
+        for (let i = 0; i < paths.length; i++) {
+          const path = paths[i]
+          delete modifiedRef.current[path]
+        }
+      } else {
+        modifiedRef.current = {}
       }
-    } else {
-      modifiedRef.current = {}
-    }
 
-    if (mode === 'controlled' || forceUpdate) {
-      setState((s) => ({
-        ...s,
-        modifiedFields: modifiedRef.current
-      }))
-    }
-  }, [forceUpdateOnStatusChange, mode, modifiedRef, setState])
+      if (mode === 'controlled' || forceUpdate) {
+        setState((s) => ({
+          ...s,
+          modifiedFields: modifiedRef.current,
+        }))
+      }
+    },
+    [forceUpdateOnStatusChange, mode, modifiedRef, setState],
+  )
 
   const getModifiedFields = useCallback<UseFormStatusHook<V>['getModifiedFields']>(() => {
     return modifiedRef.current
   }, [modifiedRef])
 
-  const isModified = useCallback<UseFormStatusHook<V>['isModified']>((path) => {
-    if (path) {
-      return modifiedRef.current[path] ?? false
-    }
-    return hasTrueValues(modifiedRef.current)
-  }, [modifiedRef])
-
-  const resetModifiedFields = useCallback<UseFormStatusHook<V>['resetModifiedFields']>((paths, opts) => {
-    const { forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
-
-    if (paths) {
-      for (let i = 0; i < paths.length; i++) {
-        const path = paths[i]
-        modifiedRef.current[path] = (initialModified ?? {})[path] ?? false
+  const isModified = useCallback<UseFormStatusHook<V>['isModified']>(
+    (path) => {
+      if (path) {
+        return modifiedRef.current[path] ?? false
       }
-    } else {
-      modifiedRef.current = { ...initialModified }
-    }
+      return hasTrueValues(modifiedRef.current)
+    },
+    [modifiedRef],
+  )
 
-    if (mode === 'controlled' || forceUpdate) {
-      setState((s) => ({
-        ...s,
-        modifiedFields: modifiedRef.current
-      }))
-    }
-  }, [forceUpdateOnStatusChange, initialModified, mode, modifiedRef, setState])
+  const resetModifiedFields = useCallback<UseFormStatusHook<V>['resetModifiedFields']>(
+    (paths, opts) => {
+      const { forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
 
-  const setModifiedFields = useCallback<UseFormStatusHook<V>['setModifiedFields']>((values, opts) => {
-    const {
-      partial = false,
-      forceUpdate = forceUpdateOnStatusChange
-    } = opts ?? {}
+      if (paths) {
+        for (let i = 0; i < paths.length; i++) {
+          const path = paths[i]
+          modifiedRef.current[path] = (initialModified ?? {})[path] ?? false
+        }
+      } else {
+        modifiedRef.current = { ...initialModified }
+      }
 
-    // const previousModified = clone(modifiedRef.current)
+      if (mode === 'controlled' || forceUpdate) {
+        setState((s) => ({
+          ...s,
+          modifiedFields: modifiedRef.current,
+        }))
+      }
+    },
+    [forceUpdateOnStatusChange, initialModified, mode, modifiedRef, setState],
+  )
 
-    const nextModified = partial
-      ? { ...modifiedRef.current, ...values }
-      : { ...values }
+  const setModifiedFields = useCallback<UseFormStatusHook<V>['setModifiedFields']>(
+    (values, opts) => {
+      const { partial = false, forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
 
-    modifiedRef.current = nextModified
+      // const previousModified = clone(modifiedRef.current)
 
-    // fixme compare next and previous to update
-    if (mode === 'controlled' || forceUpdate) {
-      setState((s) => ({
-        ...s,
-        modifiedFields: nextModified
-      }))
-    }
-  }, [forceUpdateOnStatusChange, mode, modifiedRef, setState])
+      const nextModified = partial ? { ...modifiedRef.current, ...values } : { ...values }
 
-  const setModifiedField = useCallback<UseFormStatusHook<V>['setModifiedField']>((path, value) => {
-    setModifiedFields({ [path]: value }, { partial: true })
-  }, [setModifiedFields])
+      modifiedRef.current = nextModified
+
+      // fixme compare next and previous to update
+      if (mode === 'controlled' || forceUpdate) {
+        setState((s) => ({
+          ...s,
+          modifiedFields: nextModified,
+        }))
+      }
+    },
+    [forceUpdateOnStatusChange, mode, modifiedRef, setState],
+  )
+
+  const setModifiedField = useCallback<UseFormStatusHook<V>['setModifiedField']>(
+    (path, value) => {
+      setModifiedFields({ [path]: value }, { partial: true })
+    },
+    [setModifiedFields],
+  )
 
   // TOUCHED
 
-  const clearTouchedFields = useCallback<UseFormStatusHook<V>['clearTouchedFields']>((paths, opts) => {
-    const { forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
+  const clearTouchedFields = useCallback<UseFormStatusHook<V>['clearTouchedFields']>(
+    (paths, opts) => {
+      const { forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
 
-    if (paths) {
-      for (let i = 0; i < paths.length; i++) {
-        const path = paths[i]
-        delete touchedRef.current[path]
+      if (paths) {
+        for (let i = 0; i < paths.length; i++) {
+          const path = paths[i]
+          delete touchedRef.current[path]
+        }
+      } else {
+        touchedRef.current = {}
       }
-    } else {
-      touchedRef.current = {}
-    }
 
-    if (mode === 'controlled' || forceUpdate) {
-      setState((s) => ({
-        ...s,
-        touchedFields: touchedRef.current
-      }))
-    }
-  }, [forceUpdateOnStatusChange, mode, setState, touchedRef])
+      if (mode === 'controlled' || forceUpdate) {
+        setState((s) => ({
+          ...s,
+          touchedFields: touchedRef.current,
+        }))
+      }
+    },
+    [forceUpdateOnStatusChange, mode, setState, touchedRef],
+  )
 
   const getTouchedFields = useCallback<UseFormStatusHook<V>['getTouchedFields']>(() => {
     return touchedRef.current
   }, [touchedRef])
 
-  const isTouched = useCallback<UseFormStatusHook<V>['isTouched']>((path) => {
-    if (path) {
-      return touchedRef.current[path] ?? false
-    }
-    return hasTrueValues(touchedRef.current)
-  }, [touchedRef])
-
-  const resetTouchedFields = useCallback<UseFormStatusHook<V>['resetTouchedFields']>((paths, opts) => {
-    const { forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
-
-    if (paths) {
-      for (let i = 0; i < paths.length; i++) {
-        const path = paths[i]
-        touchedRef.current[path] = (initialTouched ?? {})[path] ?? false
+  const isTouched = useCallback<UseFormStatusHook<V>['isTouched']>(
+    (path) => {
+      if (path) {
+        return touchedRef.current[path] ?? false
       }
-    } else {
-      touchedRef.current = { ...initialTouched }
-    }
+      return hasTrueValues(touchedRef.current)
+    },
+    [touchedRef],
+  )
 
-    if (mode === 'controlled' || forceUpdate) {
-      setState((s) => ({
-        ...s,
-        touchedFields: touchedRef.current
-      }))
-    }
-  }, [forceUpdateOnStatusChange, initialTouched, mode, setState, touchedRef])
+  const resetTouchedFields = useCallback<UseFormStatusHook<V>['resetTouchedFields']>(
+    (paths, opts) => {
+      const { forceUpdate = forceUpdateOnStatusChange } = opts ?? {}
 
-  const setTouchedFields = useCallback<UseFormStatusHook<V>['setTouchedFields']>((values, opts) => {
-    const {
-      forceUpdate = forceUpdateOnStatusChange,
-      partial = false
-    } = opts ?? {}
+      if (paths) {
+        for (let i = 0; i < paths.length; i++) {
+          const path = paths[i]
+          touchedRef.current[path] = (initialTouched ?? {})[path] ?? false
+        }
+      } else {
+        touchedRef.current = { ...initialTouched }
+      }
 
-    // const previousTouched = clone(touchedRef.current)
+      if (mode === 'controlled' || forceUpdate) {
+        setState((s) => ({
+          ...s,
+          touchedFields: touchedRef.current,
+        }))
+      }
+    },
+    [forceUpdateOnStatusChange, initialTouched, mode, setState, touchedRef],
+  )
 
-    const nextTouched = partial
-      ? { ...touchedRef.current, ...values }
-      : { ...values }
+  const setTouchedFields = useCallback<UseFormStatusHook<V>['setTouchedFields']>(
+    (values, opts) => {
+      const { forceUpdate = forceUpdateOnStatusChange, partial = false } = opts ?? {}
 
-    touchedRef.current = nextTouched
+      // const previousTouched = clone(touchedRef.current)
 
-    // fixme compare next and previous to update
-    if (mode === 'controlled' || forceUpdate) {
-      setState((s) => ({
-        ...s,
-        touchedFields: nextTouched
-      }))
-    }
-  }, [forceUpdateOnStatusChange, mode, setState, touchedRef])
+      const nextTouched = partial ? { ...touchedRef.current, ...values } : { ...values }
 
-  const setTouchedField = useCallback<UseFormStatusHook<V>['setTouchedField']>((path, value) => {
-    setTouchedFields({ [path]: value }, { partial: true })
-  }, [setTouchedFields])
+      touchedRef.current = nextTouched
+
+      // fixme compare next and previous to update
+      if (mode === 'controlled' || forceUpdate) {
+        setState((s) => ({
+          ...s,
+          touchedFields: nextTouched,
+        }))
+      }
+    },
+    [forceUpdateOnStatusChange, mode, setState, touchedRef],
+  )
+
+  const setTouchedField = useCallback<UseFormStatusHook<V>['setTouchedField']>(
+    (path, value) => {
+      setTouchedFields({ [path]: value }, { partial: true })
+    },
+    [setTouchedFields],
+  )
 
   return {
     clearModifiedFields,
@@ -335,7 +346,7 @@ function useFormStatus<V extends Values, E, R> (options: UseFormStatusOptions<V,
     setModifiedField,
     setModifiedFields,
     setTouchedField,
-    setTouchedFields
+    setTouchedFields,
   }
 }
 

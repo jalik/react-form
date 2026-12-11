@@ -4,11 +4,11 @@
  */
 
 import { deepExtend } from '@jalik/deep-extend'
-import { FieldElement, ParseFunction } from './useForm'
 
+import { FieldElement, ParseFunction } from './useForm'
 import { PathsAndValues } from './useFormState'
 
-function isPathNumeric (path: string): boolean {
+function isPathNumeric(path: string): boolean {
   const dotIndex = path.indexOf('.')
   const bracketIndex = path.indexOf('[')
   let endIndex = dotIndex
@@ -22,12 +22,7 @@ function isPathNumeric (path: string): boolean {
 /**
  * Returns the copy of an object built from the path with the assigned value.
  */
-export function build<T> (
-  path: string,
-  value: any,
-  context: any,
-  syntaxChecked = false
-): T {
+export function build<T>(path: string, value: any, context: any, syntaxChecked = false): T {
   // Return value when resolve has reach the deepest level in context path.
   // ex: "object.array[0]" => "array[0]" => "[0]" => ""
   if (path === '') {
@@ -152,7 +147,7 @@ export function build<T> (
  * Builds an object using paths and values.
  * @param paths
  */
-export function reconstruct<T> (paths: PathsAndValues<any>): T | null {
+export function reconstruct<T>(paths: PathsAndValues<any>): T | null {
   let result: T | null = null
   const keys = Object.keys(paths)
 
@@ -167,7 +162,7 @@ export function reconstruct<T> (paths: PathsAndValues<any>): T | null {
 /**
  * Returns a deeply cloned object.
  */
-export function clone<T> (object: T): T {
+export function clone<T>(object: T): T {
   if (object instanceof Array) {
     return deepExtend([], object)
   } else {
@@ -182,7 +177,11 @@ export function clone<T> (object: T): T {
  * @param path
  * @param preserveKeys
  */
-export function flatten (object: Record<string, any>, path?: string | null, preserveKeys = false): Record<string, unknown> {
+export function flatten(
+  object: Record<string, any>,
+  path?: string | null,
+  preserveKeys = false,
+): Record<string, unknown> {
   const result: Record<string, unknown> = {}
   const isArray = object instanceof Array
   const keys = Object.keys(object)
@@ -192,14 +191,16 @@ export function flatten (object: Record<string, any>, path?: string | null, pres
     const value = object[key]
 
     // Add brackets around key if it includes space or dot.
-    const currentKey = isArray || ((key.includes(' ') || key.includes('.')) && !preserveKeys)
-      ? `[${key}]`
-      : key
+    const currentKey =
+      isArray || ((key.includes(' ') || key.includes('.')) && !preserveKeys) ? `[${key}]` : key
 
     // Get current path from parent path and current key.
-    const currentPath = path != null
-      ? (currentKey.startsWith('[') ? `${path}${currentKey}` : `${path}.${currentKey}`)
-      : currentKey
+    const currentPath =
+      path != null
+        ? currentKey.startsWith('[')
+          ? `${path}${currentKey}`
+          : `${path}.${currentKey}`
+        : currentKey
 
     result[currentPath] = value
 
@@ -219,7 +220,7 @@ export function flatten (object: Record<string, any>, path?: string | null, pres
 /**
  * Returns checked values from an input element.
  */
-export function getCheckedValues (element: HTMLInputElement): string[] {
+export function getCheckedValues(element: HTMLInputElement): string[] {
   const values = []
   const { form } = element
 
@@ -237,7 +238,7 @@ export function getCheckedValues (element: HTMLInputElement): string[] {
 /**
  * Returns a field ID using a name and form ID.
  */
-export function getFieldId (name: string, formId: string): string {
+export function getFieldId(name: string, formId: string): string {
   return `F${formId}_${name}`.replace(/[^a-zA-Z0-9_-]+/g, '_')
 }
 
@@ -246,18 +247,18 @@ export function getFieldId (name: string, formId: string): string {
  * @param field
  * @param options
  */
-export function getFieldValue (
+export function getFieldValue(
   field: FieldElement,
   options?: {
     parse?: ParseFunction
-  }) {
+  },
+) {
   const { parse } = options ?? {}
   let value
 
   // Parses value using a custom parser or using the native parser (smart typing).
-  const parsedValue = typeof parse === 'function'
-    ? parse(field.value, field)
-    : parseInputValue(field)
+  const parsedValue =
+    typeof parse === 'function' ? parse(field.value, field) : parseInputValue(field)
 
   const el = field.form?.elements.namedItem(field.name)
 
@@ -294,7 +295,7 @@ export function getFieldValue (
  * Extracts indexed parts of a given path and returns them as an array.
  * @param path
  */
-export function getIndexedPathParts (path: string): [string, number, string] {
+export function getIndexedPathParts(path: string): [string, number, string] {
   const endIndex = path.lastIndexOf(']')
   if (endIndex === -1) {
     throw new Error(`Invalid path index: ${path}`)
@@ -312,18 +313,14 @@ export function getIndexedPathParts (path: string): [string, number, string] {
   if (Number.isNaN(index)) {
     throw new Error(`Invalid path index: ${path}`)
   }
-  return [
-    path.substring(0, startIndex + 1),
-    index,
-    path.substring(endIndex)
-  ]
+  return [path.substring(0, startIndex + 1), index, path.substring(endIndex)]
 }
 
 /**
  * Returns the index of an object path.
  * @param path
  */
-export function getIndexFromPath (path: string): number | null {
+export function getIndexFromPath(path: string): number | null {
   const parts = getIndexedPathParts(path)
   return parts[1] ?? null
 }
@@ -331,7 +328,7 @@ export function getIndexFromPath (path: string): number | null {
 /**
  * Returns selected values from a select element.
  */
-export function getSelectedValues (element: HTMLSelectElement): string[] {
+export function getSelectedValues(element: HTMLSelectElement): string[] {
   const values = []
   const { options } = element
 
@@ -347,28 +344,26 @@ export function getSelectedValues (element: HTMLSelectElement): string[] {
  * Checks if an object contains attributes with values different of null and undefined.
  * @param obj
  */
-export function hasDefinedValues (obj: Record<string, unknown>): boolean {
-  return Object.values(obj)
-    .filter((value) => value != null).length > 0
+export function hasDefinedValues(obj: Record<string, unknown>): boolean {
+  return Object.values(obj).filter((value) => value != null).length > 0
 }
 
 /**
  * Checks if an object contains true values.
  * @param obj
  */
-export function hasTrueValues (obj: Record<string, boolean>): boolean {
-  return Object.values(obj)
-    .filter((value) => value).length > 0
+export function hasTrueValues(obj: Record<string, boolean>): boolean {
+  return Object.values(obj).filter((value) => value).length > 0
 }
 
 /**
  * Returns an empty string when value is null.
  */
-export function inputValue<T> (value?: T): string | T {
+export function inputValue<T>(value?: T): string | T {
   return value == null ? '' : value
 }
 
-export function isMultipleFieldElement (element: unknown): boolean {
+export function isMultipleFieldElement(element: unknown): boolean {
   let count = 0
   const inputTypes = ['checkbox', 'file']
 
@@ -377,16 +372,16 @@ export function isMultipleFieldElement (element: unknown): boolean {
       for (let i = 0; i < element.form.elements.length; i++) {
         const elm: any = element.form.elements[i]
 
-        if (elm instanceof HTMLSelectElement &&
-          elm.name === element.name &&
-          elm.multiple) {
+        if (elm instanceof HTMLSelectElement && elm.name === element.name && elm.multiple) {
           return true
         }
 
-        if ((elm instanceof HTMLInputElement &&
+        if (
+          elm instanceof HTMLInputElement &&
           elm.name === element.name &&
           elm.type === element.type &&
-          inputTypes.includes(elm.type))) {
+          inputTypes.includes(elm.type)
+        ) {
           count++
 
           if (count > 1) {
@@ -420,12 +415,9 @@ export function isMultipleFieldElement (element: unknown): boolean {
 /**
  * Returns the parsed value of a field based on its type.
  */
-export function parseInputValue (input: HTMLElement): string | number | undefined {
+export function parseInputValue(input: HTMLElement): string | number | undefined {
   if (input instanceof HTMLInputElement) {
-    const {
-      type,
-      value
-    } = input
+    const { type, value } = input
 
     if (value != null && value.length > 0) {
       if (type === 'number' || type === 'range') {
@@ -449,7 +441,7 @@ export function parseInputValue (input: HTMLElement): string | number | undefine
 /**
  * Generates a random key.
  */
-export function randomKey (length = 16): string {
+export function randomKey(length = 16): string {
   const dict = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
   let out = ''
   for (let i = 0; i < length; i++) {
@@ -462,11 +454,7 @@ export function randomKey (length = 16): string {
 /**
  * Returns a value from a context using a path.
  */
-export function resolve<T> (
-  path: string,
-  context?: any,
-  syntaxChecked = false
-): T | undefined {
+export function resolve<T>(path: string, context?: any, syntaxChecked = false): T | undefined {
   // There is nothing to resolve if context is undefined or null.
   if (context == null) {
     return context
@@ -545,9 +533,9 @@ export function resolve<T> (
         key = parseInt(key, 10)
       }
       // Resolve "field" instead of ".field" if array is followed by a dot.
-      const subPath = path.substring(bracketEnd + (
-        path.substring(bracketEnd + 1, bracketEnd + 2) === '.' ? 2 : 1
-      ))
+      const subPath = path.substring(
+        bracketEnd + (path.substring(bracketEnd + 1, bracketEnd + 2) === '.' ? 2 : 1),
+      )
       return resolve(subPath, context[key], true)
     }
     // ex: "array[0].field" => field: "array", subPath: "[0].field"
@@ -568,7 +556,7 @@ export function resolve<T> (
  * @param index
  * @param maxIndex
  */
-export function normalizeIndex (index: number, maxIndex: number): number {
+export function normalizeIndex(index: number, maxIndex: number): number {
   return Math.max(0, Math.min(index, maxIndex))
 }
 
@@ -581,7 +569,13 @@ export function normalizeIndex (index: number, maxIndex: number): number {
  * @param toIndex
  * @param maxIndex
  */
-export function movePathIndices<T extends Record<string, unknown>> (record: T, path: string, fromIndex: number, toIndex: number, maxIndex: number): T {
+export function movePathIndices<T extends Record<string, unknown>>(
+  record: T,
+  path: string,
+  fromIndex: number,
+  toIndex: number,
+  maxIndex: number,
+): T {
   const normalizedFromIndex = normalizeIndex(fromIndex, maxIndex)
   const normalizedToIndex = normalizeIndex(toIndex, maxIndex)
 
@@ -643,13 +637,18 @@ export function movePathIndices<T extends Record<string, unknown>> (record: T, p
  * @param fromIndex
  * @param toIndex
  */
-export function swapPathIndices<T extends Record<string, unknown>> (record: T, path: string, fromIndex: number, toIndex: number): T {
+export function swapPathIndices<T extends Record<string, unknown>>(
+  record: T,
+  path: string,
+  fromIndex: number,
+  toIndex: number,
+): T {
   const fromValue = record[`${path}[${fromIndex}]`]
   const toValue = record[`${path}[${toIndex}]`]
   return {
     ...record,
     [`${path}[${fromIndex}]`]: toValue,
-    [`${path}[${toIndex}]`]: fromValue
+    [`${path}[${toIndex}]`]: fromValue,
   }
 }
 
@@ -661,11 +660,11 @@ export function swapPathIndices<T extends Record<string, unknown>> (record: T, p
  * @param index
  * @param change
  */
-export function updatePathIndices<T extends Record<string, unknown>> (
+export function updatePathIndices<T extends Record<string, unknown>>(
   record: T,
   path: string,
   index: number,
-  change: number
+  change: number,
 ): T {
   const result: Record<string, unknown> = {}
   const keys = Object.keys(record)

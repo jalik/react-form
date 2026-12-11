@@ -1,25 +1,28 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it, vi } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
 import { ComponentProps } from 'react'
-import { FormMode } from '../../src'
+import { describe, expect, it, vi } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function tests(mode: FormMode) {
   const checkedAttribute = mode === 'controlled' ? 'checked' : 'defaultChecked'
   const valueAttribute = mode === 'controlled' ? 'value' : 'defaultValue'
   const invertedValueAttribute = mode === 'controlled' ? 'defaultValue' : 'value'
 
   describe('with input type="number"', () => {
     const initialValues = { a: 1 }
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues,
+      }),
+    )
 
     describe('with custom props', () => {
       const customProps: ComponentProps<'input'> = { type: 'number' }
@@ -47,10 +50,12 @@ function tests (mode: FormMode) {
     describe('without input value', () => {
       describe('with form value = true', () => {
         const initialValues = { a: true }
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', { type: 'checkbox' })
         it(`should set "${checkedAttribute}"="true"`, () => {
           expect(props[checkedAttribute]).toBe(true)
@@ -59,10 +64,12 @@ function tests (mode: FormMode) {
 
       describe('with form value = false', () => {
         const initialValues = { a: false }
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', { type: 'checkbox' })
         it(`should set "${checkedAttribute}"="false"`, () => {
           expect(props[checkedAttribute]).toBe(false)
@@ -72,12 +79,14 @@ function tests (mode: FormMode) {
       describe('with form value = null or undefined', () => {
         const initialValues = {
           a: null,
-          b: undefined
+          b: undefined,
         }
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+          }),
+        )
         const aProps = hook.result.current.getFieldProps('a', { type: 'checkbox' })
         const bProps = hook.result.current.getFieldProps('b', { type: 'checkbox' })
 
@@ -91,13 +100,15 @@ function tests (mode: FormMode) {
     describe('with input value', () => {
       describe('with form value matching input value', () => {
         const initialValues = { a: '1' }
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', {
           type: 'checkbox',
-          [valueAttribute]: '1'
+          [valueAttribute]: '1',
         })
 
         it(`should set "${checkedAttribute}" = true`, () => {
@@ -107,13 +118,15 @@ function tests (mode: FormMode) {
 
       describe('with form value not matching input value', () => {
         const initialValues = { a: '2' }
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', {
           type: 'checkbox',
-          [valueAttribute]: '1'
+          [valueAttribute]: '1',
         })
         it(`should set "${checkedAttribute}" = false`, () => {
           expect(props[checkedAttribute]).toBe(false)
@@ -121,13 +134,15 @@ function tests (mode: FormMode) {
       })
 
       describe(`with input ${valueAttribute}=""`, () => {
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues: { a: null }
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues: { a: null },
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', {
           type: 'checkbox',
-          [valueAttribute]: ''
+          [valueAttribute]: '',
         })
         it(`should set "${checkedAttribute}" = true`, () => {
           expect(props[checkedAttribute]).toBe(true)
@@ -139,13 +154,15 @@ function tests (mode: FormMode) {
   describe('with input type="radio"', () => {
     it(`should not set ${valueAttribute} with form value`, () => {
       const initialValues = { a: 1 }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues,
+        }),
+      )
       const props = hook.result.current.getFieldProps('a', {
         type: 'radio',
-        [valueAttribute]: '2'
+        [valueAttribute]: '2',
       })
       expect(props[valueAttribute]).toBe('2')
     })
@@ -153,10 +170,12 @@ function tests (mode: FormMode) {
     describe('without input value', () => {
       describe('with form value = undefined', () => {
         const initialValues = { a: null }
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', { type: 'radio' })
         it(`should set "${checkedAttribute}" = false`, () => {
           expect(props[checkedAttribute]).toBe(false)
@@ -167,13 +186,15 @@ function tests (mode: FormMode) {
     describe('with input value', () => {
       describe('with form value matching input value', () => {
         const initialValues = { a: '1' }
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', {
           type: 'radio',
-          [valueAttribute]: '1'
+          [valueAttribute]: '1',
         })
         it(`should set "${checkedAttribute}" = true`, () => {
           expect(props[checkedAttribute]).toBe(true)
@@ -182,13 +203,15 @@ function tests (mode: FormMode) {
 
       describe('with form value not matching input value', () => {
         const initialValues = { a: '2' }
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues,
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', {
           type: 'radio',
-          [valueAttribute]: '1'
+          [valueAttribute]: '1',
         })
         it(`should set "${checkedAttribute}" = false`, () => {
           expect(props[checkedAttribute]).toBe(false)
@@ -196,13 +219,15 @@ function tests (mode: FormMode) {
       })
 
       describe(`with input ${valueAttribute}=""`, () => {
-        const hook = renderHook(() => useForm({
-          mode,
-          initialValues: { a: null }
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            mode,
+            initialValues: { a: null },
+          }),
+        )
         const props = hook.result.current.getFieldProps('a', {
           type: 'radio',
-          [valueAttribute]: ''
+          [valueAttribute]: '',
         })
         it(`should set "${checkedAttribute}" = true`, () => {
           expect(props[checkedAttribute]).toBe(true)
@@ -213,10 +238,12 @@ function tests (mode: FormMode) {
 
   describe('with form disabled = true', () => {
     it('should be disabled', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        disabled: true
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          disabled: true,
+        }),
+      )
       const props = hook.result.current.getFieldProps('test')
       expect(props.disabled).toBe(true)
     })
@@ -224,11 +251,13 @@ function tests (mode: FormMode) {
 
   describe('with form disabled = false', () => {
     it('should not be disabled', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues: {},
-        disabled: false
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues: {},
+          disabled: false,
+        }),
+      )
       const props = hook.result.current.getFieldProps('test')
       expect(props.disabled).toBeFalsy()
     })
@@ -237,10 +266,12 @@ function tests (mode: FormMode) {
   describe(`with "${valueAttribute}" defined`, () => {
     describe('with type != "checkbox" and "radio"', () => {
       it(`should use form value and ignore "${valueAttribute}"`, () => {
-        const hook = renderHook(() => useForm({
-          initialValues: { a: '1' },
-          mode
-        }))
+        const hook = renderHook(() =>
+          useForm({
+            initialValues: { a: '1' },
+            mode,
+          }),
+        )
         const customProps = { [valueAttribute]: '2' }
         const props = hook.result.current.getFieldProps('a', customProps)
         expect(props[valueAttribute]).toBe(hook.result.current.getValue('a'))
@@ -249,13 +280,15 @@ function tests (mode: FormMode) {
   })
 
   describe('with both "value" and "defaultValue" defined', () => {
-    const hook = renderHook(() => useForm({
-      initialValues: { a: '1' },
-      mode
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        initialValues: { a: '1' },
+        mode,
+      }),
+    )
     const customProps = {
       defaultValue: '2',
-      value: '1'
+      value: '1',
     }
 
     it(`should not set "${invertedValueAttribute}"`, () => {
@@ -267,7 +300,7 @@ function tests (mode: FormMode) {
       it(`should set "${valueAttribute}" using "${valueAttribute}"`, () => {
         const props = hook.result.current.getFieldProps('a', {
           ...customProps,
-          type: 'checkbox'
+          type: 'checkbox',
         })
         expect(props[valueAttribute]).toBe(customProps[valueAttribute])
       })
@@ -277,7 +310,7 @@ function tests (mode: FormMode) {
       it(`should set "${valueAttribute}" using "${valueAttribute}"`, () => {
         const props = hook.result.current.getFieldProps('a', {
           ...customProps,
-          type: 'radio'
+          type: 'radio',
         })
         expect(props[valueAttribute]).toBe(customProps[valueAttribute])
       })
@@ -286,16 +319,18 @@ function tests (mode: FormMode) {
 
   describe(`with "${valueAttribute}" not defined and "${invertedValueAttribute}" defined`, () => {
     describe(`with "${invertedValueAttribute}" != null`, () => {
-      const hook = renderHook(() => useForm({
-        initialValues: { a: '1' },
-        mode
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          initialValues: { a: '1' },
+          mode,
+        }),
+      )
 
       describe('with type="checkbox"', () => {
         it(`should set "${valueAttribute}" using "${invertedValueAttribute}"`, () => {
           const customProps = {
             [invertedValueAttribute]: '2',
-            type: 'checkbox'
+            type: 'checkbox',
           }
           const props = hook.result.current.getFieldProps('a', customProps)
           expect(props[valueAttribute]).toBe(customProps[invertedValueAttribute])
@@ -306,7 +341,7 @@ function tests (mode: FormMode) {
         it(`should set "${valueAttribute}" using "${invertedValueAttribute}"`, () => {
           const customProps = {
             [invertedValueAttribute]: '2',
-            type: 'radio'
+            type: 'radio',
           }
           const props = hook.result.current.getFieldProps('a', customProps)
           expect(props[valueAttribute]).toBe(customProps[invertedValueAttribute])
@@ -315,17 +350,19 @@ function tests (mode: FormMode) {
     })
 
     describe(`with "${invertedValueAttribute}" == null`, () => {
-      const hook = renderHook(() => useForm({
-        initialValues: { a: null },
-        mode
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          initialValues: { a: null },
+          mode,
+        }),
+      )
 
       describe(`with "${invertedValueAttribute}" matching form value`, () => {
         describe('with type="checkbox"', () => {
           it(`should set "${invertedValueAttribute}"="true"`, () => {
             const customProps = {
               [invertedValueAttribute]: null,
-              type: 'checkbox'
+              type: 'checkbox',
             }
             const props = hook.result.current.getFieldProps('a', customProps)
             expect(props[checkedAttribute]).toBe(true)
@@ -336,7 +373,7 @@ function tests (mode: FormMode) {
           it(`should use "${invertedValueAttribute}"="true"`, () => {
             const customProps = {
               [invertedValueAttribute]: null,
-              type: 'radio'
+              type: 'radio',
             }
             const props = hook.result.current.getFieldProps('a', customProps)
             expect(props[checkedAttribute]).toBe(true)
@@ -351,7 +388,7 @@ function tests (mode: FormMode) {
       const hook = renderHook(() => useForm({}))
       const props = hook.result.current.getFieldProps('a', {
         type: 'checkbox',
-        value: 'TRUE'
+        value: 'TRUE',
       })
       expect(props.id).toBeDefined()
       expect(props.id.includes('TRUE')).toBe(true)
@@ -360,7 +397,7 @@ function tests (mode: FormMode) {
       const hook = renderHook(() => useForm({}))
       const props = hook.result.current.getFieldProps('a', {
         type: 'radio',
-        value: 'TRUE'
+        value: 'TRUE',
       })
       expect(props.id).toBeDefined()
       expect(props.id.includes('TRUE')).toBe(true)
@@ -373,12 +410,14 @@ function tests (mode: FormMode) {
       nul: null,
       num: 1,
       boo: true,
-      arr: [1, 2, 3]
+      arr: [1, 2, 3],
     }
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues,
+      }),
+    )
 
     describe('with format = false', () => {
       const undProps = hook.result.current.getFieldProps('und', null, { format: false })
@@ -413,7 +452,7 @@ function tests (mode: FormMode) {
     })
 
     describe('with format = function', () => {
-      const format = (value: unknown) => ('_' + String(value) + '_')
+      const format = (value: unknown) => '_' + String(value) + '_'
 
       const undProps = hook.result.current.getFieldProps('und', null, { format })
       const nulProps = hook.result.current.getFieldProps('nul', null, { format })
@@ -436,7 +475,7 @@ function tests (mode: FormMode) {
         it('should call the format function on array items', () => {
           const props = hook.result.current.getFieldProps('arr', null, {
             format,
-            formatItems: true
+            formatItems: true,
           })
           expect(props[valueAttribute]).toStrictEqual(initialValues.arr.map(format))
         })
@@ -446,7 +485,7 @@ function tests (mode: FormMode) {
         it(`should use format function to format the array "${valueAttribute}"`, () => {
           const props = hook.result.current.getFieldProps('arr', null, {
             format,
-            formatItems: false
+            formatItems: false,
           })
           expect(props[valueAttribute]).toBe(format(initialValues.arr))
         })
@@ -458,12 +497,14 @@ function tests (mode: FormMode) {
     const initialValues = {
       arr: [1, 2, 3],
       num: 1,
-      num2: true
+      num2: true,
     }
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues,
+      }),
+    )
 
     describe('with parse = function', () => {
       const parse = Number
@@ -497,36 +538,52 @@ function tests (mode: FormMode) {
 
       describe('with input type="checkbox"', () => {
         it(`should set ${checkedAttribute}="true" when parsed input value = form value`, () => {
-          const props = hook.result.current.getFieldProps('num', {
-            type: 'checkbox',
-            [valueAttribute]: String(initialValues.num)
-          }, { parse })
+          const props = hook.result.current.getFieldProps(
+            'num',
+            {
+              type: 'checkbox',
+              [valueAttribute]: String(initialValues.num),
+            },
+            { parse },
+          )
           expect(props[checkedAttribute]).toBe(true)
         })
 
         it(`should set ${checkedAttribute}="false" when parsed input value != form value`, () => {
-          const props = hook.result.current.getFieldProps('num', {
-            type: 'checkbox',
-            [valueAttribute]: String(Math.random())
-          }, { parse })
+          const props = hook.result.current.getFieldProps(
+            'num',
+            {
+              type: 'checkbox',
+              [valueAttribute]: String(Math.random()),
+            },
+            { parse },
+          )
           expect(props[checkedAttribute]).toBe(false)
         })
       })
 
       describe('with input type="radio"', () => {
         it(`should set ${checkedAttribute}="true" when parsed input value = form value`, () => {
-          const props = hook.result.current.getFieldProps('num', {
-            type: 'radio',
-            [valueAttribute]: String(initialValues.num)
-          }, { parse })
+          const props = hook.result.current.getFieldProps(
+            'num',
+            {
+              type: 'radio',
+              [valueAttribute]: String(initialValues.num),
+            },
+            { parse },
+          )
           expect(props[checkedAttribute]).toBe(true)
         })
 
         it(`should set ${checkedAttribute}="false" when parsed input value != form value`, () => {
-          const props = hook.result.current.getFieldProps('num', {
-            type: 'radio',
-            [valueAttribute]: String(Math.random())
-          }, { parse })
+          const props = hook.result.current.getFieldProps(
+            'num',
+            {
+              type: 'radio',
+              [valueAttribute]: String(Math.random()),
+            },
+            { parse },
+          )
           expect(props[checkedAttribute]).toBe(false)
         })
       })
@@ -539,12 +596,14 @@ function tests (mode: FormMode) {
       nul: null,
       num: 1,
       boo: true,
-      arr: [1, 2, 3]
+      arr: [1, 2, 3],
     }
-    const hook = renderHook(() => useForm({
-      mode,
-      initialValues
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialValues,
+      }),
+    )
 
     describe('with replaceNull = false', () => {
       const undProps = hook.result.current.getFieldProps('und', null, { replaceNull: false })

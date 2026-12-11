@@ -2,11 +2,14 @@
   "name": "@jalik/react-form",
   "version": "7.0.1",
   "description": "Manage forms in React with ease.",
-  "license": "MIT",
   "keywords": [
-    "react",
-    "form"
+    "form",
+    "react"
   ],
+  "bugs": {
+    "url": "https://github.com/jalik/react-form/issues"
+  },
+  "license": "MIT",
   "author": {
     "name": "Karl Stein",
     "email": "karl.stein.pro@gmail.com",
@@ -16,9 +19,11 @@
     "type": "git",
     "url": "https://github.com/jalik/react-form.git"
   },
-  "bugs": {
-    "url": "https://github.com/jalik/react-form/issues"
-  },
+  "files": [
+    "esm/",
+    "LICENSE.txt",
+    "README.md"
+  ],
   "type": "module",
   "sideEffects": false,
   "main": "./esm/index.js",
@@ -30,14 +35,10 @@
       "import": "./esm/index.js"
     }
   },
-  "files": [
-    "esm/",
-    "LICENSE.txt",
-    "README.md"
-  ],
   "scripts": {
     "build": "rimraf ./esm && tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch",
+    "format": "oxfmt",
     "lint": "oxlint",
     "lint-fix": "oxlint --fix",
     "prepare": "npm run build",
@@ -58,6 +59,7 @@
     "@types/react-dom": "^19.2.4",
     "@vitest/coverage-v8": "^4.1.11",
     "jsdom": "^30.0.1",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.79.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

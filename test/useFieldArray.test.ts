@@ -1,12 +1,13 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
-import useForm from '../src/useForm'
-import useFieldArray from '../src/useFieldArray'
 import { act, renderHook } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+
+import useFieldArray from '../src/useFieldArray'
+import useForm from '../src/useForm'
 
 type Item = {
   id: number | null
@@ -18,11 +19,11 @@ type ItemsForm = {
 describe('useFieldArray()', () => {
   it('should synchronize fields when value changes', () => {
     const initialValues: ItemsForm = {
-      items: [{ id: 1 }]
+      items: [{ id: 1 }],
     }
     const { result: form } = renderHook(() => {
       return useForm({
-        initialValues
+        initialValues,
       })
     })
 
@@ -35,18 +36,18 @@ describe('useFieldArray()', () => {
 
   it('should return stable fields', () => {
     const initialValues: ItemsForm = {
-      items: [{ id: 1 }, { id: 2 }]
+      items: [{ id: 1 }, { id: 2 }],
     }
     const { result: form } = renderHook(() => {
       return useForm({
-        initialValues
+        initialValues,
       })
     })
     const { result: array } = renderHook(() => {
       return useFieldArray<Item, ItemsForm>({
         name: 'items',
         context: form.current,
-        defaultValue: { id: null }
+        defaultValue: { id: null },
       })
     })
 
@@ -60,18 +61,18 @@ describe('useFieldArray()', () => {
   describe('append(...values)', () => {
     it('should append defaultValue to array', () => {
       const initialValues: ItemsForm = {
-        items: []
+        items: [],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
         return useFieldArray({
           name: 'items',
           context: form.current,
-          defaultValue: {}
+          defaultValue: {},
         })
       })
 
@@ -80,22 +81,18 @@ describe('useFieldArray()', () => {
         array.current.append({ id: 3 })
       })
 
-      expect(form.current.values.items).toStrictEqual([
-        { id: 1 },
-        { id: 2 },
-        { id: 3 }
-      ])
+      expect(form.current.values.items).toStrictEqual([{ id: 1 }, { id: 2 }, { id: 3 }])
     })
   })
 
   describe('handleAppend()', () => {
     it('should append values to array', () => {
       const initialValues: ItemsForm = {
-        items: []
+        items: [],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
@@ -106,7 +103,7 @@ describe('useFieldArray()', () => {
           defaultValue: () => {
             count++
             return { id: count }
-          }
+          },
         })
       })
 
@@ -115,21 +112,18 @@ describe('useFieldArray()', () => {
         array.current.handleAppend(new MouseEvent('click'))
       })
 
-      expect(form.current.values.items).toStrictEqual([
-        { id: 1 },
-        { id: 2 }
-      ])
+      expect(form.current.values.items).toStrictEqual([{ id: 1 }, { id: 2 }])
     })
   })
 
   describe('handlePrepend()', () => {
     it('should prepend defaultValue to array', () => {
       const initialValues: ItemsForm = {
-        items: []
+        items: [],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
@@ -140,7 +134,7 @@ describe('useFieldArray()', () => {
           defaultValue: () => {
             count++
             return { id: count }
-          }
+          },
         })
       })
 
@@ -149,32 +143,25 @@ describe('useFieldArray()', () => {
         array.current.handlePrepend(new MouseEvent('click'))
       })
 
-      expect(form.current.values.items).toStrictEqual([
-        { id: 2 },
-        { id: 1 }
-      ])
+      expect(form.current.values.items).toStrictEqual([{ id: 2 }, { id: 1 }])
     })
   })
 
   describe('handleRemove()', () => {
     it('should remove value by index from array', () => {
       const initialValues: ItemsForm = {
-        items: [
-          { id: 1 },
-          { id: 2 },
-          { id: 3 }
-        ]
+        items: [{ id: 1 }, { id: 2 }, { id: 3 }],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
         return useFieldArray({
           name: 'items',
           context: form.current,
-          defaultValue: { id: null }
+          defaultValue: { id: null },
         })
       })
 
@@ -183,30 +170,25 @@ describe('useFieldArray()', () => {
         array.current.handleRemove(1)(new MouseEvent('click'))
       })
 
-      expect(form.current.values.items).toStrictEqual([
-        { id: 2 }
-      ])
+      expect(form.current.values.items).toStrictEqual([{ id: 2 }])
     })
   })
 
   describe('insert(index, ...values)', () => {
     it('should insert values at an index in the array', () => {
       const initialValues: ItemsForm = {
-        items: [
-          { id: 1 },
-          { id: 2 }
-        ]
+        items: [{ id: 1 }, { id: 2 }],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
         return useFieldArray({
           name: 'items',
           context: form.current,
-          defaultValue: {}
+          defaultValue: {},
         })
       })
 
@@ -220,7 +202,7 @@ describe('useFieldArray()', () => {
         { id: 5 },
         { id: 3 },
         { id: 4 },
-        { id: 2 }
+        { id: 2 },
       ])
     })
   })
@@ -228,22 +210,18 @@ describe('useFieldArray()', () => {
   describe('move(from, to)', () => {
     it('should move value from an index to another', () => {
       const initialValues: ItemsForm = {
-        items: [
-          { id: 1 },
-          { id: 2 },
-          { id: 3 }
-        ]
+        items: [{ id: 1 }, { id: 2 }, { id: 3 }],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
         return useFieldArray({
           name: 'items',
           context: form.current,
-          defaultValue: { id: null }
+          defaultValue: { id: null },
         })
       })
 
@@ -252,29 +230,25 @@ describe('useFieldArray()', () => {
         array.current.move(2, 1)
       })
 
-      expect(form.current.values.items).toStrictEqual([
-        { id: 2 },
-        { id: 1 },
-        { id: 3 }
-      ])
+      expect(form.current.values.items).toStrictEqual([{ id: 2 }, { id: 1 }, { id: 3 }])
     })
   })
 
   describe('prepend(...values)', () => {
     it('should prepend values to array', () => {
       const initialValues: ItemsForm = {
-        items: []
+        items: [],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
         return useFieldArray({
           name: 'items',
           context: form.current,
-          defaultValue: {}
+          defaultValue: {},
         })
       })
 
@@ -283,34 +257,25 @@ describe('useFieldArray()', () => {
         array.current.prepend({ id: 3 })
       })
 
-      expect(form.current.values.items).toStrictEqual([
-        { id: 3 },
-        { id: 1 },
-        { id: 2 }
-      ])
+      expect(form.current.values.items).toStrictEqual([{ id: 3 }, { id: 1 }, { id: 2 }])
     })
   })
 
   describe('remove(...indices)', () => {
     it('should remove values at indices in the array', () => {
       const initialValues: ItemsForm = {
-        items: [
-          { id: 1 },
-          { id: 2 },
-          { id: 3 },
-          { id: 4 }
-        ]
+        items: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
         return useFieldArray({
           name: 'items',
           context: form.current,
-          defaultValue: { id: null }
+          defaultValue: { id: null },
         })
       })
 
@@ -319,31 +284,25 @@ describe('useFieldArray()', () => {
         array.current.remove(0)
       })
 
-      expect(form.current.values.items).toStrictEqual([
-        { id: 3 }
-      ])
+      expect(form.current.values.items).toStrictEqual([{ id: 3 }])
     })
   })
 
   describe('swap(from, to)', () => {
     it('should swap values from an index to another', () => {
       const initialValues: ItemsForm = {
-        items: [
-          { id: 1 },
-          { id: 2 },
-          { id: 3 }
-        ]
+        items: [{ id: 1 }, { id: 2 }, { id: 3 }],
       }
       const { result: form } = renderHook(() => {
         return useForm({
-          initialValues
+          initialValues,
         })
       })
       const { result: array } = renderHook(() => {
         return useFieldArray({
           name: 'items',
           context: form.current,
-          defaultValue: { id: null }
+          defaultValue: { id: null },
         })
       })
 
@@ -352,27 +311,27 @@ describe('useFieldArray()', () => {
         array.current.swap(2, 1)
       })
 
-      expect(form.current.values.items).toStrictEqual([
-        { id: 3 },
-        { id: 1 },
-        { id: 2 }
-      ])
+      expect(form.current.values.items).toStrictEqual([{ id: 3 }, { id: 1 }, { id: 2 }])
     })
   })
 
   describe('with sort option', () => {
     it('should sort array', () => {
-      const formHook = renderHook(() => useForm({
-        initialValues: { items: [5, 1, 3, 0] }
-      }))
-      const hook = renderHook(() => useFieldArray({
-        name: 'items',
-        context: formHook.result.current,
-        defaultValue: 0,
-        sort (a, b) {
-          return a - b
-        }
-      }))
+      const formHook = renderHook(() =>
+        useForm({
+          initialValues: { items: [5, 1, 3, 0] },
+        }),
+      )
+      const hook = renderHook(() =>
+        useFieldArray({
+          name: 'items',
+          context: formHook.result.current,
+          defaultValue: 0,
+          sort(a, b) {
+            return a - b
+          },
+        }),
+      )
       expect(hook.result.current.items.map((el) => el.value)).toStrictEqual([0, 1, 3, 5])
     })
   })

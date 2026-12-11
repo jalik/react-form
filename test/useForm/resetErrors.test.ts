@@ -1,29 +1,32 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
+import { describe, expect, it } from 'vitest'
+
 import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
 
 const ERR_INVALID = 'invalid'
 const ERR_UNEXPECTED = 'unexpected'
 
-function tests (mode: FormMode) {
+function tests(mode: FormMode) {
   const initialErrors = {
     a: ERR_INVALID,
     b: ERR_INVALID,
-    c: ERR_INVALID
+    c: ERR_INVALID,
   }
 
   describe('without arguments', () => {
     it('should reset errors to their initial state', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialErrors
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialErrors,
+        }),
+      )
       expect(hook.result.current.getErrors()).toStrictEqual(initialErrors)
       act(() => hook.result.current.setError('a', ERR_UNEXPECTED))
       expect(hook.result.current.getError('a')).toBe(ERR_UNEXPECTED)
@@ -34,10 +37,12 @@ function tests (mode: FormMode) {
 
   describe('with paths', () => {
     it('should reset errors of given fields', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialErrors
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialErrors,
+        }),
+      )
       expect(hook.result.current.getErrors()).toStrictEqual(initialErrors)
       act(() => hook.result.current.setError('a', ERR_UNEXPECTED))
       act(() => hook.result.current.setError('b', ERR_UNEXPECTED))

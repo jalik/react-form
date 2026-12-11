@@ -1,34 +1,39 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function test (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function test(mode: FormMode) {
   it('should return true if there are errors', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialErrors: {
-        a: 'invalid',
-        b: 'invalid'
-      }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialErrors: {
+          a: 'invalid',
+          b: 'invalid',
+        },
+      }),
+    )
     expect(hook.result.current.hasError).toBe(true)
   })
 
   it('should return false if there are no errors', () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      initialErrors: {
-        a: null,
-        b: undefined,
-        c: false
-      }
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        initialErrors: {
+          a: null,
+          b: undefined,
+          c: false,
+        },
+      }),
+    )
     expect(hook.result.current.hasError).toBe(false)
   })
 }

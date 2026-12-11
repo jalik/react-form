@@ -1,23 +1,26 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import useForm from '../../src/useForm'
-import { describe, expect, it } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-async function load (): Promise<undefined> {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+async function load(): Promise<undefined> {
   throw new Error('Unknown error')
 }
 
-function tests (mode: FormMode) {
+function tests(mode: FormMode) {
   it('should contain the error thrown during loading', async () => {
-    const hook = renderHook(() => useForm({
-      mode,
-      load
-    }))
+    const hook = renderHook(() =>
+      useForm({
+        mode,
+        load,
+      }),
+    )
     expect(hook.result.current.loadError).toBeUndefined()
     // await act(() => hook.result.current.load())
     await waitFor(() => {

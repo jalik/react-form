@@ -1,16 +1,17 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
 import { describe, expect, it } from 'vitest'
+
 import { flatten } from '../src/utils'
 
 describe('flatten(object)', () => {
   it('should return object values', () => {
     const obj = {
       a: { v: 1 },
-      b: { v: 2 }
+      b: { v: 2 },
     }
     const result = flatten(obj)
     expect(result.a).toMatchObject(obj.a)
@@ -68,11 +69,11 @@ describe('flatten(object)', () => {
   it('should use brackets notation when dot found in key', () => {
     const obj = {
       a: { 'b.c': { d: 1 } },
-      e: { 'f.g': 1 }
+      e: { 'f.g': 1 },
     }
     const result = {
       'a[b.c].d': 1,
-      'e[f.g]': 1
+      'e[f.g]': 1,
     }
     expect(flatten(obj)).toMatchObject(result)
   })
@@ -80,11 +81,11 @@ describe('flatten(object)', () => {
   it('should not modify root paths when preserveKeys = true', () => {
     const obj = {
       'a[b.c]': { d: 1 },
-      'a[b c]': { d: 1 }
+      'a[b c]': { d: 1 },
     }
     const result = {
       'a[b.c].d': 1,
-      'a[b c].d': 1
+      'a[b c].d': 1,
     }
     expect(flatten(obj, null, true)).toMatchObject(result)
   })

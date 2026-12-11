@@ -19,7 +19,7 @@ export {
   reconstruct,
   resolve,
   swapPathIndices,
-  updatePathIndices
+  updatePathIndices,
 } from './utils'
 
 // components
@@ -38,17 +38,11 @@ export type { FormProps } from './components/Form'
 
 // hooks
 
-export {
-  default as useFieldArray
-} from './useFieldArray'
+export { default as useFieldArray } from './useFieldArray'
 
-export type {
-  UseFieldArrayOptions
-} from './useFieldArray'
+export type { UseFieldArrayOptions } from './useFieldArray'
 
-export {
-  default as useForm
-} from './useForm'
+export { default as useForm } from './useForm'
 
 export type {
   UseFormOptions,
@@ -56,13 +50,10 @@ export type {
   FieldElement,
   FormatFunction,
   InitializeFieldFunction,
-  ParseFunction
+  ParseFunction,
 } from './useForm'
 
-export {
-  default as useFormContext,
-  FormContext
-} from './useFormContext'
+export { default as useFormContext, FormContext } from './useFormContext'
 
 export type {
   Errors,
@@ -73,9 +64,7 @@ export type {
   PathsAndValues,
   PathsOrValues,
   TouchedState,
-  Values
+  Values,
 } from './useFormState'
 
-export type {
-  ValidateFieldFunction
-} from './useFormValidation'
+export type { ValidateFieldFunction } from './useFormValidation'

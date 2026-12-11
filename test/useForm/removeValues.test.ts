@@ -1,24 +1,27 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { describe, expect, it } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import useForm from '../../src/useForm'
-import { FormMode } from '../../src'
+import { describe, expect, it } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function tests(mode: FormMode) {
   describe('with paths', () => {
     it('should remove values of given paths only', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues: {
-          a: 1,
-          b: 2,
-          c: 3
-        }
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues: {
+            a: 1,
+            b: 2,
+            c: 3,
+          },
+        }),
+      )
       expect(hook.result.current.getValue('a')).toBe(1)
       expect(hook.result.current.getValue('b')).toBe(2)
       expect(hook.result.current.getValue('c')).toBe(3)
@@ -29,14 +32,16 @@ function tests (mode: FormMode) {
     })
 
     it('should remove initial values of given paths only', () => {
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues: {
-          a: 1,
-          b: 2,
-          c: 3
-        }
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues: {
+            a: 1,
+            b: 2,
+            c: 3,
+          },
+        }),
+      )
       expect(hook.result.current.getInitialValue('a')).toBe(1)
       expect(hook.result.current.getInitialValue('b')).toBe(2)
       expect(hook.result.current.getInitialValue('c')).toBe(3)

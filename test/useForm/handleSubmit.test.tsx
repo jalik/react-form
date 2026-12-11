@@ -5,14 +5,15 @@
 
 import { act, render, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+
 import useForm from '../../src/useForm'
 
-function renderForm (options: Parameters<typeof useForm>[0]) {
+function renderForm(options: Parameters<typeof useForm>[0]) {
   const hook = renderHook(() => useForm(options))
   const { container } = render(
     <form {...hook.result.current.getFormProps({})}>
       <input name="submit" />
-    </form>
+    </form>,
   )
   const form = container.querySelector('form')
 
@@ -23,11 +24,11 @@ function renderForm (options: Parameters<typeof useForm>[0]) {
   return { form, hook }
 }
 
-function createSubmitEvent () {
+function createSubmitEvent() {
   return new Event('submit', { bubbles: true, cancelable: true })
 }
 
-function createDeferredValidation () {
+function createDeferredValidation() {
   let resolve!: (errors: Record<string, string>) => void
   const promise = new Promise<Record<string, string>>((resolvePromise) => {
     resolve = resolvePromise
@@ -46,7 +47,7 @@ describe('useForm().handleSubmit()', () => {
     const { form } = renderForm({
       initialValues: { username: 'test' },
       preventDefaultOnSubmit: false,
-      validate: () => validation.promise
+      validate: () => validation.promise,
     })
 
     expect(form.dispatchEvent(createSubmitEvent())).toBe(false)
@@ -67,7 +68,7 @@ describe('useForm().handleSubmit()', () => {
     const { form } = renderForm({
       initialValues: { username: 'test' },
       preventDefaultOnSubmit: false,
-      validate: () => validation.promise
+      validate: () => validation.promise,
     })
 
     expect(form.dispatchEvent(createSubmitEvent())).toBe(false)
@@ -86,7 +87,7 @@ describe('useForm().handleSubmit()', () => {
     const { form } = renderForm({
       initialValues: { username: 'test' },
       preventDefaultOnSubmit: true,
-      validate: () => validation.promise
+      validate: () => validation.promise,
     })
 
     expect(form.dispatchEvent(createSubmitEvent())).toBe(false)
@@ -103,7 +104,7 @@ describe('useForm().handleSubmit()', () => {
     const nativeSubmit = vi.spyOn(HTMLFormElement.prototype, 'submit').mockImplementation(() => {})
     const { form } = renderForm({
       initialValues: { username: 'test' },
-      preventDefaultOnSubmit: false
+      preventDefaultOnSubmit: false,
     })
 
     expect(form.dispatchEvent(createSubmitEvent())).toBe(true)
@@ -114,7 +115,7 @@ describe('useForm().handleSubmit()', () => {
     const nativeSubmit = vi.spyOn(HTMLFormElement.prototype, 'submit').mockImplementation(() => {})
     const { form } = renderForm({
       initialValues: { username: 'test' },
-      preventDefaultOnSubmit: true
+      preventDefaultOnSubmit: true,
     })
 
     expect(form.dispatchEvent(createSubmitEvent())).toBe(false)
@@ -128,7 +129,7 @@ describe('useForm().handleSubmit()', () => {
       initialValues: { username: 'test' },
       onSubmit,
       preventDefaultOnSubmit: false,
-      submitDelay: 0
+      submitDelay: 0,
     })
 
     expect(form.dispatchEvent(createSubmitEvent())).toBe(false)

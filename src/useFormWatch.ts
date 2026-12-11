@@ -1,33 +1,34 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import { RefObject, useCallback, useEffect, useRef } from 'react'
 import { Observer } from '@jalik/observer'
+import { RefObject, useCallback, useEffect, useRef } from 'react'
+
 import { FieldPath, Values } from './useFormState'
 
 export type FieldStatus<T = unknown> = {
   /**
    * Tells if the field was modified.
    */
-  modified: boolean;
+  modified: boolean
   /**
    * The field name.
    */
-  name: string;
+  name: string
   /**
    * The previous field value.
    */
-  previousValue: T | null | undefined;
+  previousValue: T | null | undefined
   /**
    * Tells if the field was touched.
    */
-  touched: boolean;
+  touched: boolean
   /**
    * The current field value.
    */
-  value: T | null | undefined;
+  value: T | null | undefined
 }
 
 export type UseFormWatchHook<V extends Values> = {
@@ -36,39 +37,45 @@ export type UseFormWatchHook<V extends Values> = {
    * @param path
    * @param status
    */
-  notifyWatchers<T> (path: FieldPath<V>, status: FieldStatus<T>): void;
+  notifyWatchers<T>(path: FieldPath<V>, status: FieldStatus<T>): void
   /**
    * Adds a watcher that is notified when the field changed.
    * @param path
    * @param callback
    */
-  watch<T = unknown> (path: FieldPath<V>, callback: (status: FieldStatus<T>) => void): void;
+  watch<T = unknown>(path: FieldPath<V>, callback: (status: FieldStatus<T>) => void): void
   /**
    * Registered watchers.
    */
-  watchers: RefObject<Observer<any, string>>;
+  watchers: RefObject<Observer<any, string>>
 }
 
-export function inputChangeEvent (name: string): string {
+export function inputChangeEvent(name: string): string {
   return `input(${name}):change`
 }
 
-function useFormWatch<V extends Values> (): UseFormWatchHook<V> {
+function useFormWatch<V extends Values>(): UseFormWatchHook<V> {
   const watchers = useRef(new Observer())
 
-  const notifyWatchers = useCallback<UseFormWatchHook<V>['notifyWatchers']>((path, status: FieldStatus) => {
-    watchers.current.emit(inputChangeEvent(path), status)
-  }, [])
+  const notifyWatchers = useCallback<UseFormWatchHook<V>['notifyWatchers']>(
+    (path, status: FieldStatus) => {
+      watchers.current.emit(inputChangeEvent(path), status)
+    },
+    [],
+  )
 
-  const watch = useCallback<UseFormWatchHook<V>['watch']>((path, callback) => {
-    useEffect(() => {
-      const id = inputChangeEvent(path)
-      watchers.current.on(id, callback)
-      return () => {
-        watchers.current.off(id, callback)
-      }
-    }, [callback, path])
-  }, [watchers])
+  const watch = useCallback<UseFormWatchHook<V>['watch']>(
+    (path, callback) => {
+      useEffect(() => {
+        const id = inputChangeEvent(path)
+        watchers.current.on(id, callback)
+        return () => {
+          watchers.current.off(id, callback)
+        }
+      }, [callback, path])
+    },
+    [watchers],
+  )
 
   useEffect(() => {
     const ref = watchers.current
@@ -80,7 +87,7 @@ function useFormWatch<V extends Values> (): UseFormWatchHook<V> {
   return {
     notifyWatchers,
     watch,
-    watchers
+    watchers,
   }
 }
 

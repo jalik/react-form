@@ -63,24 +63,24 @@ yarn add @jalik/react-form
 ```tsx
 import { Button, Field, Form, useForm } from '@jalik/react-form'
 
-function authenticate (username, password) {
+function authenticate(username, password) {
   return fetch('https://www.mysite.com/api/auth', {
     method: 'POST',
     body: JSON.stringify({
       username,
-      password
+      password,
     }),
-    headers: { 'content-type': 'application/json' }
+    headers: { 'content-type': 'application/json' },
   })
 }
 
-function SignInForm () {
+function SignInForm() {
   const form = useForm({
     initialValues: {
       username: '',
-      password: ''
+      password: '',
     },
-    onSubmit: async (values) => authenticate(values.username, values.password)
+    onSubmit: async (values) => authenticate(values.username, values.password),
   })
 
   return (
@@ -101,7 +101,7 @@ function SignInForm () {
 import { Button, Field, Form, useForm } from '@jalik/react-form'
 import { useParams } from 'react-router'
 
-async function useUserLoader (id) {
+async function useUserLoader(id) {
   if (id != null) {
     const data = await fetch(`/api/user/${id}`)
     return data.json()
@@ -109,7 +109,7 @@ async function useUserLoader (id) {
   return null
 }
 
-function UserFormPage () {
+function UserFormPage() {
   const params = useParams()
   const initialValues = useUserLoader(params.id)
 
@@ -120,7 +120,7 @@ function UserFormPage () {
     // IMPORTANT: when using reinitialize, make sure that initialValues is stable
     // (loaded from an API or memoized) to avoid infinite rerenders.
     reinitialize: true,
-    onSubmit: async (values) => ({ saved: true })
+    onSubmit: async (values) => ({ saved: true }),
   })
 
   return (
@@ -141,12 +141,12 @@ This is handy if you are not using a specific loading library.
 import { Button, Field, Form, useForm } from '@jalik/react-form'
 import { useParams } from 'react-router'
 
-async function loadUser (id) {
+async function loadUser(id) {
   const data = await fetch(`/api/user/${id}`)
   return data.json()
 }
 
-function UserFormPage (props) {
+function UserFormPage(props) {
   const params = useParams()
 
   const form = useForm({
@@ -155,7 +155,7 @@ function UserFormPage (props) {
     // So make sure to wrap the function in useCallback() if necessary.
     load: useCallback(() => loadUser(params.id), []),
     reinitialize: true,
-    onSubmit: async (values) => ({ saved: true })
+    onSubmit: async (values) => ({ saved: true }),
   })
 
   return (
@@ -185,7 +185,7 @@ import Schema from '@jalik/schema'
  * Handy when using classic HTML validation.
  * @param schema
  */
-export function createFieldInitializer (schema) {
+export function createFieldInitializer(schema) {
   // function called by initializeField
   return (name) => {
     try {
@@ -194,7 +194,7 @@ export function createFieldInitializer (schema) {
         id: `field-${name}`,
         min: field.getMin(),
         max: field.getMax(),
-        required: field.isRequired()
+        required: field.isRequired(),
       }
     } catch (error) {
       // field not found
@@ -207,7 +207,7 @@ export function createFieldInitializer (schema) {
  * Validates the field using the schema.
  * @param schema
  */
-export function createFieldValidator (schema) {
+export function createFieldValidator(schema) {
   // function called by validateField
   return async (name, value) => {
     try {
@@ -225,7 +225,7 @@ export function createFieldValidator (schema) {
  * The function returned validates the form (all fields) using the schema.
  * @param schema
  */
-export function createFormValidator (schema) {
+export function createFormValidator(schema) {
   // function called by validate
   return async (values) => schema.getErrors(values)
 }
@@ -234,20 +234,20 @@ const SignInFormSchema = new Schema({
   username: {
     type: 'string',
     required: true,
-    minLength: 1
+    minLength: 1,
   },
   password: {
     type: 'string',
     required: true,
-    minLength: 1
-  }
+    minLength: 1,
+  },
 })
 
-function SignInForm () {
+function SignInForm() {
   const form = useForm({
     initialValues: {
       username: '',
-      password: ''
+      password: '',
     },
     // This function sets the fields props (min, max...) using a schema.
     initializeField: createFieldInitializer(SignInFormSchema),
@@ -255,7 +255,7 @@ function SignInForm () {
     validate: createFormValidator(SignInFormSchema),
     // This function validates a single field.
     validateField: createFieldValidator(SignInFormSchema),
-    onSubmit: async (values) => ({ success: true })
+    onSubmit: async (values) => ({ success: true }),
   })
   return (
     <Form context={form}>
@@ -280,18 +280,18 @@ To link and initialize your components with a form instance, use `getButtonProps
 import { useFormContext } from '@jalik/react-form'
 import { MyCustomButton, MyCustomForm, MyCustomInput } from 'my-custom-ui'
 
-export function FormButton (props) {
+export function FormButton(props) {
   const form = useFormContext()
   return <MyCustomButton {...form.getButtonProps(props)} />
 }
 
-export function FormInput (props) {
+export function FormInput(props) {
   const { name } = props
   const form = useFormContext()
   return <MyCustomInput {...form.getFieldProps(name, props)} />
 }
 
-export function FormWrapper (props) {
+export function FormWrapper(props) {
   const form = useFormContext()
   return <MyCustomForm {...form.getFormProps(props)} />
 }
@@ -303,15 +303,15 @@ Or use the provided components `<Button>`, `<Field>` and `<Form>`.
 import { Button, Field, Form } from '@jalik/react-form'
 import { MyCustomButton, MyCustomForm, MyCustomInput } from 'my-custom-ui'
 
-export function FormButton (props) {
+export function FormButton(props) {
   return <Button {...props} component={MyCustomButton} />
 }
 
-export function FormInput (props) {
+export function FormInput(props) {
   return <Field {...props} component={MyCustomInput} />
 }
 
-export function FormWrapper (props) {
+export function FormWrapper(props) {
   return <Form {...props} component={MyCustomForm} />
 }
 ```
@@ -378,13 +378,13 @@ const form = useForm({
   // optional, used to set field props dynamically
   initializeField: (name, formState) => ({
     className: formState.modifiedFields[name] ? 'input-modified' : undefined,
-    required: name === 'username'
+    required: name === 'username',
   }),
 
   // optional, used to load initial values
   load: async () => ({
     id: 1,
-    username: 'test'
+    username: 'test',
   }),
 
   // REQUIRED, called when form is submitted
@@ -396,8 +396,7 @@ const form = useForm({
   },
 
   // optional, called when form values have changed
-  onValuesChange: (values, previousValues) => {
-  },
+  onValuesChange: (values, previousValues) => {},
 
   // optional, called when a field value changed
   // mutation contains all pending changes in a flat object ({field: value})
@@ -406,10 +405,7 @@ const form = useForm({
     // in this example, if lastname or firstname changed,
     // we set the value of "username" like "john.c"
     if (mutation.lastname || mutation.firstname) {
-      mutation.username = [
-        values.firstname,
-        (values.lastname || '')[0]
-      ].join('.').toLowerCase()
+      mutation.username = [values.firstname, (values.lastname || '')[0]].join('.').toLowerCase()
     }
     return mutation
   },
@@ -435,7 +431,7 @@ const form = useForm({
       // or an Error
       return new Error('field is required')
     }
-  }
+  },
 })
 ```
 
@@ -612,12 +608,12 @@ This hook returns utils to manage an array of fields.
 ```tsx
 import { useFieldArray, useForm } from '@jalik/react-form'
 
-function ItemListForm () {
+function ItemListForm() {
   const form = useForm({
     initialValues: {
-      items: [{ name: 'Item 1' }]
+      items: [{ name: 'Item 1' }],
     },
-    onSubmit: (values) => Promise.resolve(values)
+    onSubmit: (values) => Promise.resolve(values),
   })
 
   const {
@@ -631,11 +627,11 @@ function ItemListForm () {
     swap,
     handleAppend,
     handlePrepend,
-    handleRemove
+    handleRemove,
   } = useFieldArray({
     context: form,
     name: 'items',
-    defaultValue: { name: 'New Item' }
+    defaultValue: { name: 'New Item' },
   })
 
   return (
@@ -643,10 +639,14 @@ function ItemListForm () {
       {items.map((item, index) => (
         <div key={item.key}>
           <Field name={item.name} />
-          <button type="button" onClick={handleRemove(index)}>Remove</button>
+          <button type="button" onClick={handleRemove(index)}>
+            Remove
+          </button>
         </div>
       ))}
-      <button type="button" onClick={handleAppend}>Add Item</button>
+      <button type="button" onClick={handleAppend}>
+        Add Item
+      </button>
     </div>
   )
 }
@@ -664,10 +664,8 @@ validating or submitting), the button disabled.
 ```tsx
 import { Button } from '@jalik/react-form'
 
-function SubmitButton () {
-  return (
-    <Button type="submit">Submit</Button>
-  )
+function SubmitButton() {
+  return <Button type="submit">Submit</Button>
 }
 ```
 
@@ -680,11 +678,11 @@ This component handles the field value and logic.
 import { Field } from '@jalik/react-form'
 import { Switch } from '@mantine/core'
 
-function parseBoolean (value) {
+function parseBoolean(value) {
   return /^true|1$/gi.test(value)
 }
 
-export function AcceptTermsField () {
+export function AcceptTermsField() {
   return (
     <Field
       component={Switch}
@@ -696,7 +694,7 @@ export function AcceptTermsField () {
   )
 }
 
-export function CountryField () {
+export function CountryField() {
   return (
     <Field
       name="country"
@@ -704,12 +702,12 @@ export function CountryField () {
       options={[
         {
           label: 'French Polynesia',
-          value: 'pf'
+          value: 'pf',
         },
         {
           label: 'New Zealand',
-          value: 'nz'
-        }
+          value: 'nz',
+        },
       ]}
     />
   )
@@ -723,13 +721,10 @@ This component automatically displays the field error (if any).
 ```tsx
 import { Field, FieldError } from '@jalik/react-form'
 
-export function PasswordField () {
+export function PasswordField() {
   return (
     <>
-      <Field
-        name="password"
-        type="password"
-      />
+      <Field name="password" type="password" />
       <FieldError name="password" />
     </>
   )
@@ -744,9 +739,9 @@ context using `useFormContext()`.
 ```tsx
 import { Button, Field, Form, useForm } from '@jalik/react-form'
 
-export function SignInForm () {
+export function SignInForm() {
   const form = useForm({
-    onSubmit: (values) => Promise.resolve(true)
+    onSubmit: (values) => Promise.resolve(true),
   })
   return (
     <Form context={form}>
@@ -755,7 +750,7 @@ export function SignInForm () {
       <Button type="submit">Sign in</Button>
     </Form>
   )
-} 
+}
 ```
 
 ## Changelog

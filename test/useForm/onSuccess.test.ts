@@ -1,27 +1,30 @@
 /*
  * This file is licensed under the MIT License (MIT)
- * Copyright (c) 2025 Karl STEIN
+ * Copyright (c) 2026 Karl STEIN
  */
 
-import useForm from '../../src/useForm'
-import { describe, expect, it, vi } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
-import { FormMode } from '../../src'
+import { describe, expect, it, vi } from 'vitest'
 
-function tests (mode: FormMode) {
+import { FormMode } from '../../src'
+import useForm from '../../src/useForm'
+
+function tests(mode: FormMode) {
   const initialValues = {
     a: 1,
-    b: 2
+    b: 2,
   }
   describe('when submit is successful', () => {
     it('should call onSuccess function', async () => {
       const onSuccess = vi.fn()
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues,
-        onSubmit: () => Promise.resolve({ success: true }),
-        onSuccess
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues,
+          onSubmit: () => Promise.resolve({ success: true }),
+          onSuccess,
+        }),
+      )
       await act(() => hook.result.current.submit())
       expect(onSuccess).toHaveBeenCalledTimes(1)
     })
@@ -32,12 +35,14 @@ function tests (mode: FormMode) {
         callbackArgs = args
       })
       const result = { success: true }
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues,
-        onSubmit: () => Promise.resolve(result),
-        onSuccess
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues,
+          onSubmit: () => Promise.resolve(result),
+          onSuccess,
+        }),
+      )
       await act(() => hook.result.current.submit())
       expect(callbackArgs.length).toBe(2)
       expect(callbackArgs[0]).toStrictEqual(result)
@@ -48,12 +53,14 @@ function tests (mode: FormMode) {
   describe('when submit failed', () => {
     it('should not call onSuccess function', async () => {
       const onSuccess = vi.fn()
-      const hook = renderHook(() => useForm({
-        mode,
-        initialValues,
-        onSubmit: () => Promise.reject(new Error('failed')),
-        onSuccess
-      }))
+      const hook = renderHook(() =>
+        useForm({
+          mode,
+          initialValues,
+          onSubmit: () => Promise.reject(new Error('failed')),
+          onSuccess,
+        }),
+      )
       await act(() => hook.result.current.submit())
       expect(onSuccess).toHaveBeenCalledTimes(0)
     })

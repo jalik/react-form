@@ -10,58 +10,59 @@ import React, {
   useEffect,
   useId,
   useMemo,
-  useRef
+  useRef,
 } from 'react'
+
 import useDebouncePromise, { DebouncedFunction } from './useDebouncePromise'
+import useFormErrors, { UseFormErrorsHook } from './useFormErrors'
+import useFormKeys, { UseFormKeysHook } from './useFormKeys'
+import useFormList, { UseFormListHook } from './useFormList'
+import useFormLoader, { UseFormLoaderHook, UseFormLoaderOptions } from './useFormLoader'
 import useFormState, {
   Errors,
   FieldPath,
   FormMode,
   FormState,
   ModifiedState,
-  Values
+  Values,
 } from './useFormState'
-import { getFieldId, getFieldValue, hasDefinedValues } from './utils'
-import useFormKeys, { UseFormKeysHook } from './useFormKeys'
-import useFormWatch, { UseFormWatchHook } from './useFormWatch'
-import useFormErrors, { UseFormErrorsHook } from './useFormErrors'
 import useFormStatus, { UseFormStatusHook } from './useFormStatus'
+import useFormSubmission, { AfterSubmitOption } from './useFormSubmission'
+import useFormValidation, { UseFormValidationHook } from './useFormValidation'
 import useFormValues, {
   SetValuesOptions,
   UseFormValuesHook,
-  UseFormValuesOptions
+  UseFormValuesOptions,
 } from './useFormValues'
-import useFormLoader, { UseFormLoaderHook, UseFormLoaderOptions } from './useFormLoader'
-import useFormList, { UseFormListHook } from './useFormList'
-import useFormValidation, { UseFormValidationHook } from './useFormValidation'
-import useFormSubmission, { AfterSubmitOption } from './useFormSubmission'
+import useFormWatch, { UseFormWatchHook } from './useFormWatch'
+import { getFieldId, getFieldValue, hasDefinedValues } from './utils'
 
 type FieldProps = {
-  defaultValue?: any;
-  type?: string;
-  value?: any;
-  [key: string]: any;
+  defaultValue?: any
+  type?: string
+  value?: any
+  [key: string]: any
 }
 
-export type FieldElement =
-  HTMLInputElement
-  | HTMLSelectElement
-  | HTMLTextAreaElement
+export type FieldElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
 
 export type GetButtonProps = {
-  disabled?: boolean;
-  onClick?: (...args: any) => void;
-  type?: HTMLButtonElement['type'];
-  [key: string]: any;
+  disabled?: boolean
+  onClick?: (...args: any) => void
+  type?: HTMLButtonElement['type']
+  [key: string]: any
 }
 
 export type GetButtonPropsReturnType = {
-  disabled?: boolean;
-  onClick?: (...args: any) => void;
-  type?: HTMLButtonElement['type'];
+  disabled?: boolean
+  onClick?: (...args: any) => void
+  type?: HTMLButtonElement['type']
 }
 
-export type InitializeFieldFunction<V extends Values, E> = <C extends ElementType> (path: FieldPath<V>, formState: FormState<V, E>) => ComponentProps<C> | undefined
+export type InitializeFieldFunction<V extends Values, E> = <C extends ElementType>(
+  path: FieldPath<V>,
+  formState: FormState<V, E>,
+) => ComponentProps<C> | undefined
 
 /**
  * A function that converts a value to a string.
@@ -77,329 +78,331 @@ export type UseFormHook<V extends Values, E = Error, R = unknown> = FormState<V,
   /**
    * Performs an update of the form state (uncontrolled mode).
    */
-  forceUpdate (): void;
+  forceUpdate(): void
   /**
    * Returns form button props.
    * @param props
    */
-  getButtonProps (props?: GetButtonProps): GetButtonPropsReturnType;
+  getButtonProps(props?: GetButtonProps): GetButtonPropsReturnType
   /**
    * Returns field props by name.
    * @param path
    * @param props
    * @param opts
    */
-  getFieldProps<Component extends ElementType = any> (
+  getFieldProps<Component extends ElementType = any>(
     path: FieldPath<V>,
     props?: ComponentProps<Component>,
     opts?: {
-      format?: FormatFunction | null | false;
-      formatItems?: boolean;
-      parse?: ParseFunction;
-      replaceNull?: boolean;
-      setValueOptions?: SetValuesOptions;
-    }
-  ): any;
+      format?: FormatFunction | null | false
+      formatItems?: boolean
+      parse?: ParseFunction
+      replaceNull?: boolean
+      setValueOptions?: SetValuesOptions
+    },
+  ): any
   /**
    * Returns form props.
    * @param props
    */
-  getFormProps (props?: ComponentProps<'form'>): ComponentProps<'form'>;
+  getFormProps(props?: ComponentProps<'form'>): ComponentProps<'form'>
   /**
    * Handles field blur event.
    * @param path
    */
-  handleFieldBlur (path: FieldPath<V>): (event: React.FocusEvent<FieldElement> | unknown) => void;
+  handleFieldBlur(path: FieldPath<V>): (event: React.FocusEvent<FieldElement> | unknown) => void
   /**
    * Handles field change automatically by detecting if a value or an event is returned.
    * @param path
    * @param options
    */
-  handleFieldChange (
+  handleFieldChange(
     path: FieldPath<V>,
     options?: {
-      parse?: ParseFunction;
-      setValueOptions?: SetValuesOptions;
-    }
-  ): (valueOrEvent: React.ChangeEvent<FieldElement> | unknown) => void;
+      parse?: ParseFunction
+      setValueOptions?: SetValuesOptions
+    },
+  ): (valueOrEvent: React.ChangeEvent<FieldElement> | unknown) => void
   /**
    * Handles form reset event.
    * @param event
    */
-  handleReset (event: React.FormEvent<HTMLFormElement>): void;
+  handleReset(event: React.FormEvent<HTMLFormElement>): void
   /**
    * Handles field change event (value based like useState()).
    * @param path
    * @param options
    */
-  handleSetValue (
+  handleSetValue(
     path: FieldPath<V>,
     options?: {
-      parse?: ParseFunction;
-      setValueOptions?: SetValuesOptions;
-    }
-  ): (value: unknown | undefined) => void;
+      parse?: ParseFunction
+      setValueOptions?: SetValuesOptions
+    },
+  ): (value: unknown | undefined) => void
   /**
    * Handles form submit event.
    * @param event
    */
-  handleSubmit: React.SubmitEventHandler<HTMLFormElement>;
+  handleSubmit: React.SubmitEventHandler<HTMLFormElement>
   /**
    * The generated form id.
    */
-  id: string;
+  id: string
   /**
    * Returns the key of a field.
    */
-  key: UseFormKeysHook<V>['getKey'];
+  key: UseFormKeysHook<V>['getKey']
   /**
    * Loads the form initial values.
    */
-  load: UseFormLoaderHook['load'];
+  load: UseFormLoaderHook['load']
   /**
    * The form mode (controlled/uncontrolled).
    */
-  mode: FormMode;
+  mode: FormMode
   /**
    * Calls the onSubmit function with form values.
    */
-  submit: DebouncedFunction<R | undefined>;
+  submit: DebouncedFunction<R | undefined>
   /**
    * Enables validation on field change.
    */
-  validateOnChange: boolean;
+  validateOnChange: boolean
   /**
    * Enables validation on form initialization.
    */
-  validateOnInit: boolean;
+  validateOnInit: boolean
   /**
    * Enables validation on form submitting.
    */
-  validateOnSubmit: boolean;
+  validateOnSubmit: boolean
   /**
    * Enables validation on field touch.
    */
-  validateOnTouch: boolean;
-}
-  & Pick<UseFormErrorsHook<V, E>,
-  'clearErrors' |
-  'getError' |
-  'getErrors' |
-  'getInitialError' |
-  'getInitialErrors' |
-  'resetErrors' |
-  'setError' |
-  'setErrors'>
-  & Pick<UseFormListHook<V>,
-  'appendListItem' |
-  'insertListItem' |
-  'moveListItem' |
-  'prependListItem' |
-  'removeListItem' |
-  'replaceListItem' |
-  'swapListItem'>
-  & Pick<UseFormStatusHook<V>,
-  'clearModifiedFields' |
-  'clearTouchedFields' |
-  'getModifiedFields' |
-  'getTouchedFields' |
-  'isModified' |
-  'isTouched' |
-  'resetModifiedFields' |
-  'resetTouchedFields' |
-  'setModifiedFields' |
-  'setModifiedField' |
-  'setTouchedFields' |
-  'setTouchedField'>
-  & Pick<UseFormValuesHook<V>,
-  'clearValues' |
-  'getInitialValue' |
-  'getInitialValues' |
-  'getValue' |
-  'getValues' |
-  'initialize' |
-  'removeValues' |
-  'resetValues' |
-  'setInitialValues' |
-  'setValue' |
-  'setValues'>
-  & Pick<UseFormValidationHook<V, E, R>,
-  // 'setNeedValidation' |
-  'setValidateError' |
-  'setValidated' |
-  'setValidating' |
-  'validate' |
-  'validateField' |
-  'validateFields'>
-  & Pick<UseFormWatchHook<V>,
-  'watch' |
-  'watchers'>
+  validateOnTouch: boolean
+} & Pick<
+    UseFormErrorsHook<V, E>,
+    | 'clearErrors'
+    | 'getError'
+    | 'getErrors'
+    | 'getInitialError'
+    | 'getInitialErrors'
+    | 'resetErrors'
+    | 'setError'
+    | 'setErrors'
+  > &
+  Pick<
+    UseFormListHook<V>,
+    | 'appendListItem'
+    | 'insertListItem'
+    | 'moveListItem'
+    | 'prependListItem'
+    | 'removeListItem'
+    | 'replaceListItem'
+    | 'swapListItem'
+  > &
+  Pick<
+    UseFormStatusHook<V>,
+    | 'clearModifiedFields'
+    | 'clearTouchedFields'
+    | 'getModifiedFields'
+    | 'getTouchedFields'
+    | 'isModified'
+    | 'isTouched'
+    | 'resetModifiedFields'
+    | 'resetTouchedFields'
+    | 'setModifiedFields'
+    | 'setModifiedField'
+    | 'setTouchedFields'
+    | 'setTouchedField'
+  > &
+  Pick<
+    UseFormValuesHook<V>,
+    | 'clearValues'
+    | 'getInitialValue'
+    | 'getInitialValues'
+    | 'getValue'
+    | 'getValues'
+    | 'initialize'
+    | 'removeValues'
+    | 'resetValues'
+    | 'setInitialValues'
+    | 'setValue'
+    | 'setValues'
+  > &
+  Pick<
+    UseFormValidationHook<V, E, R>,
+    // 'setNeedValidation' |
+    | 'setValidateError'
+    | 'setValidated'
+    | 'setValidating'
+    | 'validate'
+    | 'validateField'
+    | 'validateFields'
+  > &
+  Pick<UseFormWatchHook<V>, 'watch' | 'watchers'>
 
 export type UseFormOptions<V extends Values, E, R> = {
   /**
    * Tells what to do with values after submit.
    */
-  afterSubmit?: AfterSubmitOption;
+  afterSubmit?: AfterSubmitOption
   /**
    * Enables debugging.
    */
-  debug?: boolean;
+  debug?: boolean
   /**
    * Should the form be disabled during submit.
    */
-  disableOnSubmit?: boolean;
+  disableOnSubmit?: boolean
   /**
    * Should the form be disabled during validation.
    */
-  disableOnValidate?: boolean;
+  disableOnValidate?: boolean
   /**
    * Disable submit button if form is not modified.
    */
-  disableSubmitIfNotModified?: boolean;
+  disableSubmitIfNotModified?: boolean
   /**
    * Disable submit button if form is not valid.
    */
-  disableSubmitIfNotValid?: boolean;
+  disableSubmitIfNotValid?: boolean
   /**
    * Disables the form (fields and buttons).
    */
-  disabled?: boolean;
+  disabled?: boolean
   /**
    * Enable HTML validation when submit event is triggered.
    */
-  enableHTMLValidation?: boolean;
+  enableHTMLValidation?: boolean
   /**
    * Update the form when it is modified or touched (happens only at the form level).
    */
-  forceUpdateOnStatusChange?: boolean;
+  forceUpdateOnStatusChange?: boolean
   /**
    * Sets the initial errors.
    */
-  initialErrors?: Errors<E>;
+  initialErrors?: Errors<E>
   /**
    * Sets the initial modified fields.
    */
-  initialModified?: FormState<V, E, R>['initialModified'];
+  initialModified?: FormState<V, E, R>['initialModified']
   /**
    * Sets the initial touched fields.
    */
-  initialTouched?: FormState<V, E, R>['initialTouched'];
+  initialTouched?: FormState<V, E, R>['initialTouched']
   /**
    * Sets the initial values.
    */
-  initialValues?: V;
+  initialValues?: V
   /**
    * Sets field props dynamically.
    * @param path
    * @param formState
    */
-  initializeField?: InitializeFieldFunction<V, E>;
+  initializeField?: InitializeFieldFunction<V, E>
   /**
    * The loading function.
    */
-  load?: UseFormLoaderOptions<V, E, R>['onLoad'];
+  load?: UseFormLoaderOptions<V, E, R>['onLoad']
   /**
    * The form mode (controlled/uncontrolled).
    */
-  mode?: FormMode;
+  mode?: FormMode
   /**
    * Replaces empty string by null on change and on submit.
    */
-  nullify?: boolean;
+  nullify?: boolean
   /**
    * Called when the form submission has failed.
    * @param error
    */
-  onError? (error: Error): void;
+  onError?(error: Error): void
   /**
    * Called when form is submitted.
    * @param values
    */
-  onSubmit?: (values: V) => Promise<R>;
+  onSubmit?: (values: V) => Promise<R>
   /**
    * Called when form has been successfully submitted.
    * @param result
    * @param values
    */
-  onSuccess? (result: R, values: V): void;
+  onSuccess?(result: R, values: V): void
   /**
    * Called when form values have changed.
    * @param values
    * @param previousValues
    */
-  onValuesChange? (values: V, previousValues: V): void;
+  onValuesChange?(values: V, previousValues: V): void
   /**
    * Prevents native action when form is submitted.
    */
-  preventDefaultOnSubmit?: boolean;
+  preventDefaultOnSubmit?: boolean
   /**
    * Resets form with initial values whenever they change.
    */
-  reinitialize?: boolean;
+  reinitialize?: boolean
   /**
    * The delay before submitting the form.
    */
-  submitDelay?: number;
+  submitDelay?: number
   /**
    * Allows transforming values when form is modified.
    * @param mutation
    * @param values
    */
-  transform?: UseFormValuesOptions<V, E, R>['transform'];
+  transform?: UseFormValuesOptions<V, E, R>['transform']
   /**
    * Enables trimming on blur.
    */
-  trimOnBlur?: boolean;
+  trimOnBlur?: boolean
   /**
    * Enables trimming on submit.
    */
-  trimOnSubmit?: boolean;
+  trimOnSubmit?: boolean
   /**
    * Called for form validation.
    * @param values
    * @param modifiedFields
    */
-  validate? (
-    values: V,
-    modifiedFields: ModifiedState
-  ): Promise<Errors<E> | undefined>;
+  validate?(values: V, modifiedFields: ModifiedState): Promise<Errors<E> | undefined>
   /**
    * The delay before starting validation.
    */
-  validateDelay?: number;
+  validateDelay?: number
   /**
    * Called for single field validation.
    * @param path
    * @param value
    * @param values
    */
-  validateField? (
-    path: FieldPath<V>,
-    value: unknown,
-    values: V
-  ): Promise<E | undefined>;
+  validateField?(path: FieldPath<V>, value: unknown, values: V): Promise<E | undefined>
   /**
    * Enables validation on field change.
    */
-  validateOnChange?: boolean;
+  validateOnChange?: boolean
   /**
    * Enables validation on form initialization.
    */
-  validateOnInit?: boolean;
+  validateOnInit?: boolean
   /**
    * Enables validation on form submit.
    */
-  validateOnSubmit?: boolean;
+  validateOnSubmit?: boolean
   /**
    * Enables validation on field touch.
    */
-  validateOnTouch?: boolean;
+  validateOnTouch?: boolean
 }
 
 /**
  * Manage form state and actions.
  */
-function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOptions<V, E, R>): UseFormHook<V, E, R> {
+function useForm<V extends Values, E = Error, R = unknown>(
+  options: UseFormOptions<V, E, R>,
+): UseFormHook<V, E, R> {
   const {
     afterSubmit,
     debug = false,
@@ -442,7 +445,7 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
     // todo add tests for validateOnSubmit
     validateOnSubmit = true,
     // todo add tests for validateOnTouch
-    validateOnTouch = false
+    validateOnTouch = false,
   } = options
 
   useEffect(() => {
@@ -468,30 +471,27 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
       initialErrors,
       initialModified,
       initialTouched,
-      initialValues
-    }
+      initialValues,
+    },
   })
-  const {
-    initializedRef,
-    state
-  } = formState
+  const { initializedRef, state } = formState
 
   // Handle form errors.
   const formErrors = useFormErrors<V, E, R>({
     formState,
-    mode
+    mode,
   })
 
   // Handle form keys.
   const formKeys = useFormKeys({
-    formKey
+    formKey,
   })
 
   // Handle form status.
   const formStatus = useFormStatus({
     forceUpdateOnStatusChange,
     formState,
-    mode
+    mode,
   })
 
   // Handle form watchers.
@@ -509,7 +509,7 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
     onValuesChange,
     reinitialize,
     transform,
-    watchers: formWatch.watchers
+    watchers: formWatch.watchers,
   })
 
   // Handle form validation
@@ -520,7 +520,7 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
     formValues,
     validate: validateFunc,
     validateField: validateFieldFunc,
-    validateDelay
+    validateDelay,
   })
 
   // Handle form lists.
@@ -528,13 +528,13 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
     formErrors,
     formState,
     formStatus,
-    formValues
+    formValues,
   })
 
   // Handle form loading.
   const formLoader = useFormLoader<V, E, R>({
     formState,
-    onLoad
+    onLoad,
   })
 
   // Handle form submission.
@@ -548,77 +548,70 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
     onError,
     onSuccess,
     submit: onSubmit,
-    trimOnSubmit
+    trimOnSubmit,
   })
 
-  const {
-    getKey,
-    replaceKeys
-  } = formKeys
+  const { getKey, replaceKeys } = formKeys
 
-  const {
-    setTouchedField
-  } = formStatus
+  const { setTouchedField } = formStatus
 
-  const {
-    submit,
-    submitRef
-  } = formSubmission
+  const { submit, submitRef } = formSubmission
 
-  const {
-    setNeedValidation,
-    validate
-  } = formValidation
+  const { setNeedValidation, validate } = formValidation
 
-  const {
-    getValue,
-    initialize,
-    resetValues,
-    setValue,
-    setValues
-  } = formValues
+  const { getValue, initialize, resetValues, setValue, setValues } = formValues
 
   // Defines function references.
   const initializeFieldRef = useRef(initializeFieldFunc)
 
   // Check if form is disabled regarding various states.
-  const formDisabled = useMemo(() => (
-    disabled ||
-    // Disables fields if default values are undefined.
-    !initialValues ||
-    state.loading ||
-    (disableOnValidate && state.validating) ||
-    (disableOnSubmit && state.submitting)
-  ), [disableOnSubmit, disableOnValidate, disabled, initialValues, state.loading, state.submitting, state.validating])
+  const formDisabled = useMemo(
+    () =>
+      disabled ||
+      // Disables fields if default values are undefined.
+      !initialValues ||
+      state.loading ||
+      (disableOnValidate && state.validating) ||
+      (disableOnSubmit && state.submitting),
+    [
+      disableOnSubmit,
+      disableOnValidate,
+      disabled,
+      initialValues,
+      state.loading,
+      state.submitting,
+      state.validating,
+    ],
+  )
 
   const forceUpdate = useCallback<UseFormHook<V, E, R>['forceUpdate']>(() => {
     replaceKeys()
   }, [replaceKeys])
 
-  const setFormValues = useCallback<UseFormHook<V, E, R>['setValues']>((
-    values,
-    opts
-  ) => {
-    const {
-      forceUpdate = false,
-      partial = false,
-      validate = false
-    } = opts ?? {}
+  const setFormValues = useCallback<UseFormHook<V, E, R>['setValues']>(
+    (values, opts) => {
+      const { forceUpdate = false, partial = false, validate = false } = opts ?? {}
 
-    setValues(values, {
-      forceUpdate,
-      nullify: opts?.nullify ?? nullify,
-      partial,
-      validate
-    })
-  }, [nullify, setValues])
+      setValues(values, {
+        forceUpdate,
+        nullify: opts?.nullify ?? nullify,
+        partial,
+        validate,
+      })
+    },
+    [nullify, setValues],
+  )
 
   const validateAndSubmit = useCallback<UseFormHook<V, E, R>['submit']>(async () => {
     // Submit without validation if:
     // - validation is disabled
     // - form is already validated
     // - there is no validation function
-    if (!validateOnSubmit || state.validated || (validateFunc == null && validateFieldFunc == null)) {
+    if (
+      !validateOnSubmit ||
+      state.validated ||
+      (validateFunc == null && validateFieldFunc == null)
+    ) {
       return submit()
     }
     const errors = await validate()
@@ -629,126 +622,173 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
     return undefined
   }, [state.validated, submit, validate, validateFieldFunc, validateFunc, validateOnSubmit])
 
-  const debouncedValidateAndSubmit =
-    useDebouncePromise(validateAndSubmit, submitDelay)
+  const debouncedValidateAndSubmit = useDebouncePromise(validateAndSubmit, submitDelay)
 
-  const handleFieldBlur = useCallback<UseFormHook<V, E, R>['handleFieldBlur']>((path) => () => {
-    setTouchedField(path, true, {
-      forceUpdate: forceUpdateOnStatusChange
-    })
+  const handleFieldBlur = useCallback<UseFormHook<V, E, R>['handleFieldBlur']>(
+    (path) => () => {
+      setTouchedField(path, true, {
+        forceUpdate: forceUpdateOnStatusChange,
+      })
 
-    if (validateOnTouch) {
-      setNeedValidation([path])
-    }
-
-    if (trimOnBlur) {
-      let value = getValue(path)
-
-      if (typeof value === 'string') {
-        // Remove extra spaces.
-        value = value.trim()
-        setValue(path, value as any, { validate: validateOnTouch })
+      if (validateOnTouch) {
+        setNeedValidation([path])
       }
-    }
-  }, [forceUpdateOnStatusChange, getValue, setNeedValidation, setTouchedField, setValue, trimOnBlur, validateOnTouch])
 
-  const handleReset = useCallback((event: React.FormEvent<HTMLFormElement>): void => {
-    event.preventDefault()
-    event.stopPropagation()
-    resetValues(undefined, { forceUpdate: true })
-  }, [resetValues])
+      if (trimOnBlur) {
+        let value = getValue(path)
 
-  const handleSetValue = useCallback<UseFormHook<V, E, R>['handleSetValue']>((path, opts) => {
-    const {
-      parse,
-      setValueOptions
-    } = opts ?? {}
-
-    return (value) => {
-      let parsedValue = value
-
-      if (typeof parse === 'function') {
-        if (value instanceof Array) {
-          parsedValue = value.map((el) => typeof el === 'string' ? parse(el) : el)
-        } else if (typeof value === 'string') {
-          parsedValue = parse(value)
+        if (typeof value === 'string') {
+          // Remove extra spaces.
+          value = value.trim()
+          setValue(path, value as any, { validate: validateOnTouch })
         }
       }
+    },
+    [
+      forceUpdateOnStatusChange,
+      getValue,
+      setNeedValidation,
+      setTouchedField,
+      setValue,
+      trimOnBlur,
+      validateOnTouch,
+    ],
+  )
 
-      setValue(path, parsedValue as any, {
-        validate: validateOnChange,
-        ...setValueOptions
-      })
-    }
-  }, [setValue, validateOnChange])
+  const handleReset = useCallback(
+    (event: React.FormEvent<HTMLFormElement>): void => {
+      event.preventDefault()
+      event.stopPropagation()
+      resetValues(undefined, { forceUpdate: true })
+    },
+    [resetValues],
+  )
 
-  const handleFieldChange = useCallback<UseFormHook<V, E, R>['handleFieldChange']>((path, opts) => {
-    return (valueOrEvent: React.ChangeEvent<FieldElement> | unknown) => {
-      if (typeof valueOrEvent === 'object' && valueOrEvent != null && 'nativeEvent' in valueOrEvent) {
-        const target =
-          (valueOrEvent as React.ChangeEvent<FieldElement>).currentTarget ??
-          (valueOrEvent as React.ChangeEvent<FieldElement>).target
+  const handleSetValue = useCallback<UseFormHook<V, E, R>['handleSetValue']>(
+    (path, opts) => {
+      const { parse, setValueOptions } = opts ?? {}
 
-        // Get parsed value from field.
-        const parsedValue = getFieldValue(target, opts)
+      return (value) => {
+        let parsedValue = value
 
-        setValue(path, parsedValue, {
+        if (typeof parse === 'function') {
+          if (value instanceof Array) {
+            parsedValue = value.map((el) => (typeof el === 'string' ? parse(el) : el))
+          } else if (typeof value === 'string') {
+            parsedValue = parse(value)
+          }
+        }
+
+        setValue(path, parsedValue as any, {
           validate: validateOnChange,
-          ...opts
+          ...setValueOptions,
         })
-      } else {
-        handleSetValue(path, opts)(valueOrEvent)
       }
-    }
-  }, [handleSetValue, setValue, validateOnChange])
+    },
+    [setValue, validateOnChange],
+  )
+
+  const handleFieldChange = useCallback<UseFormHook<V, E, R>['handleFieldChange']>(
+    (path, opts) => {
+      return (valueOrEvent: React.ChangeEvent<FieldElement> | unknown) => {
+        if (
+          typeof valueOrEvent === 'object' &&
+          valueOrEvent != null &&
+          'nativeEvent' in valueOrEvent
+        ) {
+          const target =
+            (valueOrEvent as React.ChangeEvent<FieldElement>).currentTarget ??
+            (valueOrEvent as React.ChangeEvent<FieldElement>).target
+
+          // Get parsed value from field.
+          const parsedValue = getFieldValue(target, opts)
+
+          setValue(path, parsedValue, {
+            validate: validateOnChange,
+            ...opts,
+          })
+        } else {
+          handleSetValue(path, opts)(valueOrEvent)
+        }
+      }
+    },
+    [handleSetValue, setValue, validateOnChange],
+  )
 
   /**
    * Handles form submit.
    */
-  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = useCallback((event) => {
-    const form = event.currentTarget
-    const hasSubmitHandler = submitRef.current != null
-    const shouldValidate = !state.validated && validateOnSubmit && (validateFunc != null || validateFieldFunc != null)
+  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = useCallback(
+    (event) => {
+      const form = event.currentTarget
+      const hasSubmitHandler = submitRef.current != null
+      const shouldValidate =
+        !state.validated && validateOnSubmit && (validateFunc != null || validateFieldFunc != null)
 
-    if (preventDefaultOnSubmit || hasSubmitHandler || shouldValidate) {
-      event.preventDefault()
-      if (preventDefaultOnSubmit || hasSubmitHandler) {
-        event.stopPropagation()
-      }
-    }
-
-    if (hasSubmitHandler) {
-      // Validate form and call the submit function if no errors.
-      debouncedValidateAndSubmit()
-    } else if (shouldValidate) {
-      // Validate form and submit normally if no errors.
-      validate().then((errors) => {
-        if ((!errors || !hasDefinedValues(errors)) && !preventDefaultOnSubmit) {
-          form.ownerDocument.defaultView?.HTMLFormElement.prototype.submit.call(form)
+      if (preventDefaultOnSubmit || hasSubmitHandler || shouldValidate) {
+        event.preventDefault()
+        if (preventDefaultOnSubmit || hasSubmitHandler) {
+          event.stopPropagation()
         }
-      })
-    }
-  }, [debouncedValidateAndSubmit, preventDefaultOnSubmit, state.validated, submitRef, validate, validateFieldFunc, validateFunc, validateOnSubmit])
+      }
+
+      if (hasSubmitHandler) {
+        // Validate form and call the submit function if no errors.
+        debouncedValidateAndSubmit()
+      } else if (shouldValidate) {
+        // Validate form and submit normally if no errors.
+        validate().then((errors) => {
+          if ((!errors || !hasDefinedValues(errors)) && !preventDefaultOnSubmit) {
+            form.ownerDocument.defaultView?.HTMLFormElement.prototype.submit.call(form)
+          }
+        })
+      }
+    },
+    [
+      debouncedValidateAndSubmit,
+      preventDefaultOnSubmit,
+      state.validated,
+      submitRef,
+      validate,
+      validateFieldFunc,
+      validateFunc,
+      validateOnSubmit,
+    ],
+  )
 
   /**
    * Returns button props.
    */
-  const getButtonProps = useCallback((props: GetButtonProps = {}): GetButtonPropsReturnType => {
-    const type = props.type ?? 'button'
-    const result: GetButtonPropsReturnType = { disabled: false, ...props }
+  const getButtonProps = useCallback(
+    (props: GetButtonProps = {}): GetButtonPropsReturnType => {
+      const type = props.type ?? 'button'
+      const result: GetButtonPropsReturnType = { disabled: false, ...props }
 
-    if (props.disabled || formDisabled ||
-      (state.hasError && disableSubmitIfNotValid && type === 'submit') ||
-      (!state.modified && (mode === 'controlled' || forceUpdateOnStatusChange) && (
-        // Disable submit button if form is not modified.
-        (type === 'submit' && disableSubmitIfNotModified) ||
-        // Disable reset button if form is not modified.
-        type === 'reset'
-      ))) {
-      result.disabled = true
-    }
-    return result
-  }, [disableSubmitIfNotModified, disableSubmitIfNotValid, forceUpdateOnStatusChange, formDisabled, mode, state.hasError, state.modified])
+      if (
+        props.disabled ||
+        formDisabled ||
+        (state.hasError && disableSubmitIfNotValid && type === 'submit') ||
+        (!state.modified &&
+          (mode === 'controlled' || forceUpdateOnStatusChange) &&
+          // Disable submit button if form is not modified.
+          ((type === 'submit' && disableSubmitIfNotModified) ||
+            // Disable reset button if form is not modified.
+            type === 'reset'))
+      ) {
+        result.disabled = true
+      }
+      return result
+    },
+    [
+      disableSubmitIfNotModified,
+      disableSubmitIfNotValid,
+      forceUpdateOnStatusChange,
+      formDisabled,
+      mode,
+      state.hasError,
+      state.modified,
+    ],
+  )
 
   /**
    * Returns props of a field.
@@ -757,162 +797,162 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
    * - Initialized props
    * - Passed props
    */
-  const getFieldProps = useCallback<UseFormHook<V, E, R>['getFieldProps']>((
-    path,
-    props, // fixme improve type autocompletion
-    opts = {}
-  ) => {
-    const {
-      format = String,
-      formatItems = true,
-      parse,
-      replaceNull = true,
-      setValueOptions
-    } = opts ?? {}
-
-    const {
-      value,
-      defaultValue,
-      ...otherProps
-    } = (props ?? {}) as FieldProps
-
-    const checkedAttribute = mode === 'controlled'
-      ? 'checked'
-      : 'defaultChecked'
-
-    const valueAttribute = mode === 'controlled'
-      ? 'value'
-      : 'defaultValue'
-
-    // Use any of value or defaultValue as input value,
-    // but always use attribute depending on mode if available.
-    const inputValue = (() => {
-      if (typeof props?.[valueAttribute] !== 'undefined') {
-        return props?.[valueAttribute]
-      }
-      if (typeof value !== 'undefined') {
-        return value
-      }
-      if (typeof defaultValue !== 'undefined') {
-        return defaultValue
-      }
-    })()
-
-    // Get current value from context.
-    const contextValue = getValue(path)
-
-    // Set default props.
-    const finalProps: any = {
-      onBlur: handleFieldBlur(path),
-      onChange: handleFieldChange(path, {
+  const getFieldProps = useCallback<UseFormHook<V, E, R>['getFieldProps']>(
+    (
+      path,
+      props, // fixme improve type autocompletion
+      opts = {},
+    ) => {
+      const {
+        format = String,
+        formatItems = true,
         parse,
-        setValueOptions
-      }),
-      // Define field ID.
-      id: otherProps.type === 'checkbox' || otherProps.type === 'radio'
-        ? getFieldId(path + '_' + inputValue, formKey)
-        : getFieldId(path, formKey),
-      // fixme avoid spreading checked and defaultChecked together
-      ...otherProps,
-      name: path
-    }
+        replaceNull = true,
+        setValueOptions,
+      } = opts ?? {}
 
-    // Merge custom props from initializeField() function.
-    if (typeof initializeFieldRef.current === 'function') {
-      const customProps = initializeFieldRef.current(path, state)
-      const keys = Object.keys(customProps)
+      const { value, defaultValue, ...otherProps } = (props ?? {}) as FieldProps
 
-      for (let i = 0; i < keys.length; i++) {
-        const k = keys[i]
-        const v = customProps[k]
-        if (typeof v !== 'undefined') {
-          finalProps[k] = v
+      const checkedAttribute = mode === 'controlled' ? 'checked' : 'defaultChecked'
+
+      const valueAttribute = mode === 'controlled' ? 'value' : 'defaultValue'
+
+      // Use any of value or defaultValue as input value,
+      // but always use attribute depending on mode if available.
+      const inputValue = (() => {
+        if (typeof props?.[valueAttribute] !== 'undefined') {
+          return props?.[valueAttribute]
+        }
+        if (typeof value !== 'undefined') {
+          return value
+        }
+        if (typeof defaultValue !== 'undefined') {
+          return defaultValue
+        }
+      })()
+
+      // Get current value from context.
+      const contextValue = getValue(path)
+
+      // Set default props.
+      const finalProps: any = {
+        onBlur: handleFieldBlur(path),
+        onChange: handleFieldChange(path, {
+          parse,
+          setValueOptions,
+        }),
+        // Define field ID.
+        id:
+          otherProps.type === 'checkbox' || otherProps.type === 'radio'
+            ? getFieldId(path + '_' + inputValue, formKey)
+            : getFieldId(path, formKey),
+        // fixme avoid spreading checked and defaultChecked together
+        ...otherProps,
+        name: path,
+      }
+
+      // Merge custom props from initializeField() function.
+      if (typeof initializeFieldRef.current === 'function') {
+        const customProps = initializeFieldRef.current(path, state)
+        const keys = Object.keys(customProps)
+
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i]
+          const v = customProps[k]
+          if (typeof v !== 'undefined') {
+            finalProps[k] = v
+          }
         }
       }
-    }
 
-    // Merge passed props.
-    if (otherProps) {
-      const keys = Object.keys(otherProps)
+      // Merge passed props.
+      if (otherProps) {
+        const keys = Object.keys(otherProps)
 
-      for (let i = 0; i < keys.length; i++) {
-        const k = keys[i]
-        const v = otherProps[k]
-        if (typeof v !== 'undefined' && k !== 'parsedValue') {
-          finalProps[k] = v
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i]
+          const v = otherProps[k]
+          if (typeof v !== 'undefined' && k !== 'parsedValue') {
+            finalProps[k] = v
+          }
         }
       }
-    }
 
-    // Set disabled depending on form state or field state.
-    finalProps.disabled = props?.disabled || finalProps.disabled || formDisabled
+      // Set disabled depending on form state or field state.
+      finalProps.disabled = props?.disabled || finalProps.disabled || formDisabled
 
-    const { type } = finalProps
+      const { type } = finalProps
 
-    if (type === 'checkbox' || type === 'radio') {
-      // Use input value for checkbox and radio.
-      finalProps[valueAttribute] = inputValue
-    } else {
-      // Use form value.
-      finalProps[valueAttribute] = contextValue
-    }
-
-    if (type === 'checkbox' || type === 'radio') {
-      let parsedValue = typeof inputValue === 'string' && typeof parse === 'function'
-        ? parse(inputValue)
-        : inputValue
-
-      // Make sure empty string is considered as a null value.
-      if (parsedValue === '') {
-        parsedValue = null
+      if (type === 'checkbox' || type === 'radio') {
+        // Use input value for checkbox and radio.
+        finalProps[valueAttribute] = inputValue
+      } else {
+        // Use form value.
+        finalProps[valueAttribute] = contextValue
       }
 
-      if (contextValue && contextValue as any instanceof Array) {
-        // Set checked state by looking for checkbox value in the array.
-        finalProps[checkedAttribute] = contextValue.includes(parsedValue)
-        // Make sure required attribute is not set on multiple fields.
-        finalProps.required = undefined
-      } else if (type === 'checkbox') {
-        finalProps[checkedAttribute] =
-          (parsedValue === undefined || parsedValue === '')
-            // Input value is not defined and field value is true.
-            ? contextValue === true
-            // Input value matches field value.
-            : contextValue === parsedValue
-      } else if (type === 'radio') {
-        finalProps[checkedAttribute] = contextValue === parsedValue
-      }
-    }
+      if (type === 'checkbox' || type === 'radio') {
+        let parsedValue =
+          typeof inputValue === 'string' && typeof parse === 'function'
+            ? parse(inputValue)
+            : inputValue
 
-    if (finalProps[valueAttribute] != null) {
-      if (typeof format === 'function') {
-        // todo call format on the value and never on items
-        if (finalProps[valueAttribute] instanceof Array && formatItems) {
-          // Convert array values to string.
-          finalProps[valueAttribute] = finalProps[valueAttribute].map(format)
-        } else if (typeof finalProps[valueAttribute] !== 'string') {
-          // Convert value to string.
-          finalProps[valueAttribute] = format(finalProps[valueAttribute])
+        // Make sure empty string is considered as a null value.
+        if (parsedValue === '') {
+          parsedValue = null
+        }
+
+        if (contextValue && (contextValue as any) instanceof Array) {
+          // Set checked state by looking for checkbox value in the array.
+          finalProps[checkedAttribute] = contextValue.includes(parsedValue)
+          // Make sure required attribute is not set on multiple fields.
+          finalProps.required = undefined
+        } else if (type === 'checkbox') {
+          finalProps[checkedAttribute] =
+            parsedValue === undefined || parsedValue === ''
+              ? // Input value is not defined and field value is true.
+                contextValue === true
+              : // Input value matches field value.
+                contextValue === parsedValue
+        } else if (type === 'radio') {
+          finalProps[checkedAttribute] = contextValue === parsedValue
         }
       }
-    } else if (replaceNull) {
-      finalProps[valueAttribute] = ''
-    }
-    return finalProps
-  }, [formDisabled, formKey, getValue, handleFieldBlur, handleFieldChange, mode, state])
+
+      if (finalProps[valueAttribute] != null) {
+        if (typeof format === 'function') {
+          // todo call format on the value and never on items
+          if (finalProps[valueAttribute] instanceof Array && formatItems) {
+            // Convert array values to string.
+            finalProps[valueAttribute] = finalProps[valueAttribute].map(format)
+          } else if (typeof finalProps[valueAttribute] !== 'string') {
+            // Convert value to string.
+            finalProps[valueAttribute] = format(finalProps[valueAttribute])
+          }
+        }
+      } else if (replaceNull) {
+        finalProps[valueAttribute] = ''
+      }
+      return finalProps
+    },
+    [formDisabled, formKey, getValue, handleFieldBlur, handleFieldChange, mode, state],
+  )
 
   /**
    * Returns form props.
    */
-  const getFormProps = useCallback((props: ComponentProps<'form'>): ComponentProps<'form'> => {
-    return {
-      id: formKey,
-      ...props,
-      noValidate: !enableHTMLValidation,
-      onReset: handleReset,
-      onSubmit: handleSubmit
-    }
-  }, [enableHTMLValidation, formKey, handleReset, handleSubmit])
+  const getFormProps = useCallback(
+    (props: ComponentProps<'form'>): ComponentProps<'form'> => {
+      return {
+        id: formKey,
+        ...props,
+        noValidate: !enableHTMLValidation,
+        onReset: handleReset,
+        onSubmit: handleSubmit,
+      }
+    },
+    [enableHTMLValidation, formKey, handleReset, handleSubmit],
+  )
 
   useEffect((): void => {
     initializeFieldRef.current = initializeFieldFunc
@@ -1038,7 +1078,7 @@ function useForm<V extends Values, E = Error, R = unknown> (options: UseFormOpti
     validateOnChange,
     validateOnInit,
     validateOnSubmit,
-    validateOnTouch
+    validateOnTouch,
   }
 }
 
